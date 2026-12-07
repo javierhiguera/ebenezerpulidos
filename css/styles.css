@@ -935,3 +935,104 @@ a {
   }
 }
 
+/* ANIMACIONES */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-content {
+  animation: fadeUp .9s ease both;
+}
+
+.hero-caption {
+  animation: fadeIn 1.2s ease both;
+  animation-delay: .35s;
+}
+
+.eyebrow {
+  animation: fadeIn .7s ease both;
+}
+
+.service-card,
+.project-card {
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.service-card:hover,
+.project-card:hover {
+  transform: translateY(-7px);
+}
+
+.project-image {
+  transition: transform .6s ease;
+}
+
+.project-card:hover .project-image {
+  background-size: cover;
+}
+
+.project-info {
+  transition: border-color .3s ease;
+}
+
+.project-card:hover .project-info {
+  border-color: var(--red);
+}
+
+.button {
+  transition:
+    transform .25s ease,
+    background-color .25s ease,
+    border-color .25s ease;
+}
+
+.navigation a {
+  transition: color .25s ease, background-color .25s ease;
+}
+
+.brand-symbol {
+  transition: transform .3s ease;
+}
+
+.brand:hover .brand-symbol {
+  transform: skew(-8deg) rotate(-5deg);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(215,25,32,.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
