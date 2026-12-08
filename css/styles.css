@@ -416,26 +416,29 @@ a {
   border-color: var(--red);
 }
 
-.service-number {
-  position: absolute;
-  top: 25px;
-  right: 25px;
-  color: #C1C4C5;
-  font-family: var(--font-heading);
-  font-size: 11px;
+.service-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 38px;
+  color: #FF777C;
 }
 
-.service-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 38px;
-  border: 1px solid var(--red);
-  color: #FF777C;
-  font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 800;
+.service-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s ease;
+}
+
+.service-card:hover .service-icon svg {
+  transform: scale(1.08);
 }
 
 .service-card h3 {
@@ -472,13 +475,11 @@ a {
   border-color: var(--red);
 }
 
-.service-card-dark p,
-.service-card-dark .service-number {
+.service-card-dark p {
   color: var(--white);
 }
 
 .service-card-dark .service-icon {
-  border-color: rgba(255, 255, 255, .8);
   color: var(--white);
 }
 
