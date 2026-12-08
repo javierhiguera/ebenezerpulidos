@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -23,7 +22,12 @@
     <div class="container nav-container">
 
       <a class="brand" href="#inicio" aria-label="Pulido Quilmes, inicio">
-        <span class="brand-symbol">PQ</span>
+        <img
+          class="brand-symbol"
+          src="assets/logo/pulido-quilmes-isotipo.svg"
+          alt=""
+          aria-hidden="true"
+        >
         <span class="brand-name">
           <strong>PULIDO</strong>
           <small>QUILMES</small>
@@ -333,8 +337,13 @@
   <footer class="footer">
     <div class="container footer-main">
 
-      <a class="brand brand-footer" href="#inicio">
-        <span class="brand-symbol">PQ</span>
+      <a class="brand brand-footer" href="#inicio" aria-label="Pulido Quilmes, inicio">
+        <img
+          class="brand-symbol"
+          src="assets/logo/pulido-quilmes-isotipo.svg"
+          alt=""
+          aria-hidden="true"
+        >
         <span class="brand-name">
           <strong>PULIDO</strong>
           <small>QUILMES</small>
@@ -346,6 +355,10 @@
       <a href="#inicio">VOLVER ARRIBA ↑</a>
 
     </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Pulido Quilmes. Todos los derechos reservados.</span>
+    </div>
   </footer>
 
   <div class="tagback-footer">
@@ -356,10 +369,14 @@
       rel="noopener noreferrer"
       aria-label="TAGBACK - Diseño y desarrollo web"
     >
-      <img src="assets/tagback/tagback.svg" alt="TAGBACK">
+      <img src="assets/tagback/tagback.svg" alt="">
       <span>TAGBACK</span>
     </a>
   </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
