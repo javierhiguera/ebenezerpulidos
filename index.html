@@ -10,6 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
@@ -22,25 +23,33 @@
     <div class="container nav-container">
 
       <a class="brand" href="#inicio" aria-label="Pulido Quilmes, inicio">
-        <img
-          class="brand-symbol"
-          src="assets/logo/pulidosquilmes.svg"
-          alt=""
-          aria-hidden="true"
-        >
+        <span class="brand-symbol-wrap">
+          <img
+            class="brand-symbol"
+            src="assets/logo/pulidosquilmes.svg"
+            alt="Isotipo Pulido Quilmes"
+          >
+        </span>
+
         <span class="brand-name">
           <strong>PULIDO</strong>
           <small>QUILMES</small>
         </span>
       </a>
 
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+        type="button"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="navigation">
+      <nav class="navigation" id="main-navigation">
         <a href="#servicios">Servicios</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#empresa">Empresa</a>
@@ -86,6 +95,7 @@
     <section class="trust-strip">
       <div class="container trust-content">
         <p>EXPERIENCIA EN ESPACIOS DE EXIGENCIA INSTITUCIONAL</p>
+
         <div class="client-list">
           <span>SUBTE</span>
           <span>AEROLÍNEAS ARGENTINAS</span>
@@ -104,6 +114,7 @@
             <span class="eyebrow">QUÉ HACEMOS</span>
             <h2>Tratamiento profesional<br>para cada superficie.</h2>
           </div>
+
           <p>
             Cada material necesita un procedimiento específico.
             Evaluamos el estado de la superficie y definimos
@@ -116,44 +127,56 @@
           <article class="service-card">
             <span class="service-number">01</span>
             <div class="service-icon">01</div>
+
             <h3>Pulido de pisos</h3>
+
             <p>
               Tratamientos mecánicos para recuperar la terminación
               y apariencia de superficies de piedra y materiales compatibles.
             </p>
+
             <a href="#contacto">Consultar servicio <span>↗</span></a>
           </article>
 
           <article class="service-card">
             <span class="service-number">02</span>
             <div class="service-icon">02</div>
+
             <h3>Restauración</h3>
+
             <p>
               Recuperación de superficies deterioradas mediante
               procedimientos adaptados al material y su condición.
             </p>
+
             <a href="#contacto">Consultar servicio <span>↗</span></a>
           </article>
 
           <article class="service-card">
             <span class="service-number">03</span>
             <div class="service-icon">03</div>
+
             <h3>Mantenimiento</h3>
+
             <p>
               Intervenciones para conservar las condiciones
               de uso y presentación de los espacios.
             </p>
+
             <a href="#contacto">Consultar servicio <span>↗</span></a>
           </article>
 
           <article class="service-card service-card-dark">
             <span class="service-number">04</span>
             <div class="service-icon">04</div>
+
             <h3>Trabajos especiales</h3>
+
             <p>
               Soluciones para superficies y espacios que requieren
               evaluación técnica y planificación específica.
             </p>
+
             <a href="#contacto">Solicitar evaluación <span>↗</span></a>
           </article>
 
@@ -169,6 +192,7 @@
             <span class="eyebrow">TRABAJOS REALIZADOS</span>
             <h2>Proyectos y<br>experiencia.</h2>
           </div>
+
           <p>
             Una selección de referencias institucionales.
             Próximamente incorporaremos fichas técnicas y fotografías
@@ -182,11 +206,13 @@
             <div class="project-image project-image-one">
               <span class="project-category">TRANSPORTE</span>
             </div>
+
             <div class="project-info">
               <div>
                 <h3>Subte</h3>
                 <p>Referencia institucional · Proyecto a documentar</p>
               </div>
+
               <span class="project-arrow">↗</span>
             </div>
           </article>
@@ -195,11 +221,13 @@
             <div class="project-image project-image-two">
               <span class="project-category">AERONÁUTICA</span>
             </div>
+
             <div class="project-info">
               <div>
                 <h3>Aerolíneas Argentinas</h3>
                 <p>Referencia institucional</p>
               </div>
+
               <span class="project-arrow">↗</span>
             </div>
           </article>
@@ -208,11 +236,13 @@
             <div class="project-image project-image-three">
               <span class="project-category">ESPACIOS CULTURALES</span>
             </div>
+
             <div class="project-info">
               <div>
                 <h3>Museo de Boca Juniors</h3>
                 <p>Referencia institucional</p>
               </div>
+
               <span class="project-arrow">↗</span>
             </div>
           </article>
@@ -241,6 +271,7 @@
 
         <div class="company-content">
           <span class="eyebrow">QUIÉNES SOMOS</span>
+
           <h2>Capacidad técnica para espacios de distintas escalas.</h2>
 
           <p>
@@ -259,10 +290,12 @@
               <strong>01</strong>
               <span>Evaluación del espacio</span>
             </div>
+
             <div>
               <strong>02</strong>
               <span>Definición del procedimiento</span>
             </div>
+
             <div>
               <strong>03</strong>
               <span>Planificación de la intervención</span>
@@ -275,6 +308,7 @@
 
     <section class="coverage" id="cobertura">
       <div class="container coverage-content">
+
         <div>
           <span class="eyebrow">ÁREA DE TRABAJO</span>
           <h2>Desde Quilmes<br>hacia todo el país.</h2>
@@ -285,8 +319,12 @@
             Atención de proyectos en el Área Metropolitana de Buenos Aires
             y coordinación de trabajos en otras localidades del país.
           </p>
-          <a href="#contacto" class="button button-primary">Consultar cobertura</a>
+
+          <a href="#contacto" class="button button-primary">
+            Consultar cobertura
+          </a>
         </div>
+
       </div>
     </section>
 
@@ -295,7 +333,9 @@
 
         <div>
           <span class="eyebrow">CONTACTO</span>
+
           <h2>Hablemos de<br>tu próximo proyecto.</h2>
+
           <p>
             Contanos qué superficie necesitás tratar y dónde se encuentra
             el trabajo. Podemos coordinar una evaluación.
@@ -303,8 +343,15 @@
         </div>
 
         <form class="contact-form" id="contact-form">
+
           <label for="name">Nombre</label>
-          <input id="name" name="name" type="text" placeholder="Tu nombre" required>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Tu nombre"
+            required
+          >
 
           <label for="service">Servicio</label>
           <select id="service" name="service" required>
@@ -317,16 +364,28 @@
           </select>
 
           <label for="location">Localidad</label>
-          <input id="location" name="location" type="text" placeholder="¿Dónde se encuentra el trabajo?" required>
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="¿Dónde se encuentra el trabajo?"
+            required
+          >
 
           <label for="message">Descripción del proyecto</label>
-          <textarea id="message" name="message" rows="4" placeholder="Contanos brevemente qué necesitás"></textarea>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Contanos brevemente qué necesitás"
+          ></textarea>
 
           <button type="submit" class="button button-primary">
             Enviar consulta por WhatsApp
           </button>
 
           <small>La consulta se enviará mediante WhatsApp.</small>
+
         </form>
 
       </div>
@@ -338,16 +397,20 @@
     <div class="container footer-main">
 
       <a class="brand brand-footer" href="#inicio" aria-label="Pulido Quilmes, inicio">
-        <img
-          class="brand-symbol"
-          src="assets/logo/pulidosquilmes.svg"
-          alt=""
-          aria-hidden="true"
-        >
+
+        <span class="brand-symbol-wrap">
+          <img
+            class="brand-symbol"
+            src="assets/logo/pulidosquilmes.svg"
+            alt="Isotipo Pulido Quilmes"
+          >
+        </span>
+
         <span class="brand-name">
           <strong>PULIDO</strong>
           <small>QUILMES</small>
         </span>
+
       </a>
 
       <p>Pulido, restauración y mantenimiento de superficies.</p>
@@ -362,16 +425,22 @@
   </footer>
 
   <div class="tagback-footer">
+
     <span class="tagback-credit">Desarrollado por</span>
+
     <a
       href="https://tagback.com.ar/"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="TAGBACK - Diseño y desarrollo web"
     >
-      <img src="assets/tagback/tagback.svg" alt="">
+      <span class="tagback-logo-wrap">
+        <img src="assets/tagback/tagback.svg" alt="">
+      </span>
+
       <span>TAGBACK</span>
     </a>
+
   </div>
 
   <script>
