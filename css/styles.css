@@ -1,4 +1,3 @@
-
 :root {
   --graphite: #17191B;
   --steel: #34383B;
@@ -9,6 +8,14 @@
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'IBM Plex Sans', sans-serif;
   --container: 1200px;
+}
+
+@font-face {
+  font-family: 'Syne Tagback';
+  src: url('../assets/tagback/Syne-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 * {
@@ -92,20 +99,14 @@ a {
 .brand-symbol {
   width: 43px;
   height: 43px;
-  display: grid;
-  place-items: center;
-  background: var(--red);
-  color: var(--white);
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: -1px;
-  transform: skew(-8deg);
+  display: block;
+  object-fit: contain;
+  background: transparent;
   transition: transform .3s ease;
 }
 
 .brand:hover .brand-symbol {
-  transform: skew(-8deg) rotate(-5deg);
+  transform: rotate(-5deg);
 }
 
 .brand-name {
@@ -761,15 +762,17 @@ a {
   letter-spacing: 1px;
 }
 
-/* FIRMA TAGBACK */
-
-@font-face {
-  font-family: 'Syne Tagback';
-  src: url('../assets/tagback/Syne-VariableFont_wght.ttf') format('truetype');
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
+.footer-bottom {
+  display: flex;
+  justify-content: flex-start;
+  padding: 20px 0;
+  border-top: 1px solid #414547;
+  color: #929799;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
 }
+
+/* FIRMA TAGBACK */
 
 .tagback-footer {
   position: relative;
@@ -782,7 +785,7 @@ a {
   width: 100%;
   margin: 0 auto;
   padding: 20px 16px 28px;
-  background: transparent;
+  background: transparent !important;
   border: none;
   color: #929799;
   font-family: 'IBM Plex Mono', monospace;
@@ -793,12 +796,15 @@ a {
 
 .tagback-credit {
   margin-left: 2px;
+  font-family: 'IBM Plex Mono', monospace;
 }
 
 .tagback-footer a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 0;
+  background: transparent !important;
   color: inherit;
   text-decoration: none;
   transition: opacity .2s ease;
@@ -812,15 +818,21 @@ a {
   display: block;
   width: 16px;
   height: 16px;
+  padding: 0;
   object-fit: contain;
+  background: transparent !important;
+  border: none;
 }
 
 .tagback-footer a span {
+  display: inline-block;
+  background: transparent !important;
+  color: var(--white);
   font-family: 'Syne Tagback', sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .5px;
-  color: var(--white);
+  line-height: 1;
 }
 
 /* ANIMACIONES */
@@ -1041,6 +1053,11 @@ a {
 
   .hero-actions .button {
     width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
   }
 
   .tagback-footer {
