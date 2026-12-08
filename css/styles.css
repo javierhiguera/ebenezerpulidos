@@ -71,7 +71,7 @@ a {
   top: 0;
   z-index: 100;
   background: var(--graphite);
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .nav-container {
@@ -100,6 +100,11 @@ a {
   font-size: 15px;
   letter-spacing: -1px;
   transform: skew(-8deg);
+  transition: transform .3s ease;
+}
+
+.brand:hover .brand-symbol {
+  transform: skew(-8deg) rotate(-5deg);
 }
 
 .brand-name {
@@ -131,7 +136,7 @@ a {
   color: #D0D1D1;
   font-size: 13px;
   font-weight: 500;
-  transition: color .2s ease;
+  transition: color .25s ease, background-color .25s ease;
 }
 
 .navigation a:hover {
@@ -179,7 +184,12 @@ a {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(23,25,27,.98) 0%, rgba(23,25,27,.88) 48%, rgba(23,25,27,.25) 100%),
+    linear-gradient(
+      90deg,
+      rgba(23, 25, 27, .98) 0%,
+      rgba(23, 25, 27, .88) 48%,
+      rgba(23, 25, 27, .25) 100%
+    ),
     url('../assets/img/hero/hero-pulido.webp') center / cover no-repeat;
 }
 
@@ -188,6 +198,7 @@ a {
   z-index: 1;
   padding-top: 75px;
   padding-bottom: 75px;
+  animation: fadeUp .9s ease both;
 }
 
 .hero h1 {
@@ -230,7 +241,10 @@ a {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .8px;
-  transition: .2s ease;
+  transition:
+    transform .25s ease,
+    background-color .25s ease,
+    border-color .25s ease;
 }
 
 .button-primary {
@@ -244,7 +258,7 @@ a {
 }
 
 .button-outline {
-  border-color: rgba(255,255,255,.45);
+  border-color: rgba(255, 255, 255, .45);
   color: var(--white);
 }
 
@@ -262,6 +276,8 @@ a {
   font-family: var(--font-heading);
   font-size: 10px;
   letter-spacing: 1.5px;
+  animation: fadeIn 1.2s ease both;
+  animation-delay: .35s;
 }
 
 .status-dot {
@@ -275,7 +291,7 @@ a {
   position: absolute;
   right: 5%;
   bottom: 45px;
-  color: rgba(255,255,255,.6);
+  color: rgba(255, 255, 255, .6);
   font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 2px;
@@ -360,12 +376,15 @@ a {
   padding: 32px 25px;
   background: var(--white);
   border: 1px solid #E2DED6;
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(0,0,0,.08);
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
 }
 
 .service-number {
@@ -445,6 +464,11 @@ a {
 
 .project-card {
   min-width: 0;
+  transition: transform .35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
 }
 
 .project-large {
@@ -466,19 +490,19 @@ a {
 
 .project-image-one {
   background-image:
-    linear-gradient(0deg, rgba(0,0,0,.25), transparent),
+    linear-gradient(0deg, rgba(0, 0, 0, .25), transparent),
     url('../assets/img/proyectos/subte.webp');
 }
 
 .project-image-two {
   background-image:
-    linear-gradient(0deg, rgba(0,0,0,.25), transparent),
+    linear-gradient(0deg, rgba(0, 0, 0, .25), transparent),
     url('../assets/img/proyectos/aerolineas.webp');
 }
 
 .project-image-three {
   background-image:
-    linear-gradient(0deg, rgba(0,0,0,.25), transparent),
+    linear-gradient(0deg, rgba(0, 0, 0, .25), transparent),
     url('../assets/img/proyectos/boca.webp');
 }
 
@@ -502,6 +526,11 @@ a {
   gap: 15px;
   padding: 18px 0;
   border-bottom: 1px solid #E4E1DB;
+  transition: border-color .3s ease;
+}
+
+.project-card:hover .project-info {
+  border-color: var(--red);
 }
 
 .project-info h3 {
@@ -545,7 +574,7 @@ a {
   min-height: 520px;
   padding: 25px;
   background:
-    linear-gradient(135deg, rgba(215,25,32,.2), transparent 60%),
+    linear-gradient(135deg, rgba(215, 25, 32, .2), transparent 60%),
     var(--steel);
   display: flex;
   align-items: end;
@@ -558,7 +587,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: end;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, .25);
 }
 
 .company-visual-inner span {
@@ -679,12 +708,14 @@ a {
   outline: none;
   background: var(--white);
   color: var(--graphite);
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
   border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(215, 25, 32, .10);
 }
 
 .contact-form textarea {
@@ -700,7 +731,7 @@ a {
   font-size: 11px;
 }
 
-/* FOOTER */
+/* FOOTER PRINCIPAL */
 
 .footer {
   padding-top: 45px;
@@ -736,6 +767,88 @@ a {
   border-top: 1px solid #414547;
   color: #929799;
   font-size: 11px;
+}
+
+/* FIRMA TAGBACK */
+
+@font-face {
+  font-family: 'Syne Tagback';
+  src: url('../assets/tagback/Syne-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.tagback-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  background: transparent;
+  border: none;
+  color: #929799;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tagback-credit {
+  margin-left: 2px;
+}
+
+.tagback-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.tagback-footer a:hover {
+  opacity: .7;
+}
+
+.tagback-footer img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* ANIMACIONES */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.eyebrow {
+  animation: fadeIn .7s ease both;
 }
 
 /* RESPONSIVE */
@@ -809,7 +922,11 @@ a {
 
   .hero-background {
     background:
-      linear-gradient(90deg, rgba(23,25,27,.96), rgba(23,25,27,.65)),
+      linear-gradient(
+        90deg,
+        rgba(23, 25, 27, .96),
+        rgba(23, 25, 27, .65)
+      ),
       url('../assets/img/hero/hero-pulido.webp') center / cover no-repeat;
   }
 
@@ -909,6 +1026,12 @@ a {
     width: 100%;
     order: 3;
   }
+
+  .tagback-footer {
+    gap: 6px;
+    padding: 22px 12px;
+    font-size: 10px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -924,107 +1047,13 @@ a {
     flex-direction: column;
     gap: 8px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+  .tagback-footer {
+    line-height: 1.8;
   }
 }
 
-/* ANIMACIONES */
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.hero-content {
-  animation: fadeUp .9s ease both;
-}
-
-.hero-caption {
-  animation: fadeIn 1.2s ease both;
-  animation-delay: .35s;
-}
-
-.eyebrow {
-  animation: fadeIn .7s ease both;
-}
-
-.service-card,
-.project-card {
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    border-color .35s ease;
-}
-
-.service-card:hover,
-.project-card:hover {
-  transform: translateY(-7px);
-}
-
-.project-image {
-  transition: transform .6s ease;
-}
-
-.project-card:hover .project-image {
-  background-size: cover;
-}
-
-.project-info {
-  transition: border-color .3s ease;
-}
-
-.project-card:hover .project-info {
-  border-color: var(--red);
-}
-
-.button {
-  transition:
-    transform .25s ease,
-    background-color .25s ease,
-    border-color .25s ease;
-}
-
-.navigation a {
-  transition: color .25s ease, background-color .25s ease;
-}
-
-.brand-symbol {
-  transition: transform .3s ease;
-}
-
-.brand:hover .brand-symbol {
-  transform: skew(-8deg) rotate(-5deg);
-}
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  box-shadow: 0 0 0 3px rgba(215,25,32,.10);
-}
+/* ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
   *,
