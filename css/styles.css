@@ -5,8 +5,10 @@
   --red: #D71920;
   --white: #FFFFFF;
   --gray: #929598;
+
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'IBM Plex Sans', sans-serif;
+
   --container: 1200px;
 }
 
@@ -94,14 +96,33 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow: visible;
   color: var(--graphite);
 }
 
+.brand-symbol-wrap {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  overflow: visible;
+}
+
 .brand-symbol {
-  width: 43px;
-  height: 43px;
   display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  flex: 0 0 auto;
   object-fit: contain;
+  object-position: center;
+  overflow: visible;
   background: transparent;
   transition: transform .3s ease;
 }
@@ -114,6 +135,7 @@ a {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .brand-name strong {
@@ -452,7 +474,7 @@ a {
 
 .service-card-dark p,
 .service-card-dark .service-number {
-  color: #FFFFFF;
+  color: var(--white);
 }
 
 .service-card-dark .service-icon {
@@ -841,17 +863,31 @@ a {
   opacity: .8;
 }
 
+.tagback-logo-wrap {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
 .tagback-footer img {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  max-width: 100%;
+  max-height: 100%;
   padding: 0;
   object-fit: contain;
+  object-position: center;
+  overflow: visible;
   background: transparent;
   border: none;
 }
 
-.tagback-footer a span {
+.tagback-footer a > span:last-child {
   display: inline-block;
   background: transparent;
   color: var(--graphite);
@@ -919,8 +955,19 @@ a {
     min-height: 72px;
   }
 
+  .brand-symbol-wrap {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
   .menu-toggle {
     display: block;
+    flex: 0 0 auto;
   }
 
   .navigation {
