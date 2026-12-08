@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -345,15 +346,9 @@
       <a href="#inicio">VOLVER ARRIBA ↑</a>
 
     </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> Pulido Quilmes</span>
-      <span>Todos los derechos reservados.</span>
-    </div>
   </footer>
 
   <div class="tagback-footer">
-    <span>© <span id="currentYear"></span> Nivel Pulidos. Todos los derechos reservados.</span>
     <span class="tagback-credit">Desarrollado por</span>
     <a
       href="https://tagback.com.ar/"
@@ -362,19 +357,9 @@
       aria-label="TAGBACK - Diseño y desarrollo web"
     >
       <img src="assets/tagback/tagback.svg" alt="TAGBACK">
+      <span>TAGBACK</span>
     </a>
   </div>
-
-  <script>
-    const currentYear = new Date().getFullYear();
-
-    document.getElementById('currentYear').textContent = currentYear;
-
-    const footerYear = document.getElementById('year');
-    if (footerYear) {
-      footerYear.textContent = currentYear;
-    }
-  </script>
 
 </body>
 </html>
