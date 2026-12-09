@@ -42,6 +42,9 @@
       <path d="M8 44V6h22v38M30 18h10v26M4 44h40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M14 13h4v4h-4zM20 13h4v4h-4zM14 22h4v4h-4zM20 22h4v4h-4zM14 31h4v4h-4zM20 31h4v4h-4zM34 24h2v4h-2zM34 32h2v4h-2z" fill="currentColor"/>
     </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
   </svg>
 
   <!-- HEADER -->
@@ -88,7 +91,7 @@
       <!-- IMAGEN 1 (fondo): assets/img/hero/hero-pulido.webp -->
       <div class="hero-bg" aria-hidden="true"></div>
 
-      <!-- IMAGEN 2 (trabajador, transparente): assets/img/hero/hero-trabajador.webp -->
+      <!-- IMAGEN 2 (trabajador, PNG/WebP transparente): assets/img/hero/hero-trabajador.webp -->
       <img class="hero-worker" src="assets/img/hero/hero-trabajador.webp" alt="" aria-hidden="true" fetchpriority="high">
 
       <div class="hero-content">
@@ -116,7 +119,7 @@
     </section>
 
     <!-- FRANJA DE SERVICIOS -->
-    <section class="strip" id="servicios">
+    <section class="strip">
       <ul class="strip-list">
         <li>
           <svg class="strip-ico"><use href="#i-gem"/></svg>
@@ -199,9 +202,100 @@
       </ul>
     </section>
 
+    <!-- SERVICIOS EN DETALLE -->
+    <section class="section services" id="servicios">
+      <div class="section-head">
+        <span class="red-line"></span>
+        <h2>Nuestros servicios</h2>
+        <p>Tratamos cada superficie según su material, su uso y el resultado que necesita.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- FOTO: assets/img/servicios/servicio-pulido-marmol.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-pulido-marmol.webp" alt="Pulido de mármol" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-gem"/></svg>
+            <h3>Pulido de mármol</h3>
+            <p>Eliminamos manchas, rayas y opacidad para devolverle al mármol su brillo y su color natural.</p>
+          </div>
+        </article>
+        <!-- FOTO: assets/img/servicios/servicio-pulido-granito.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-pulido-granito.webp" alt="Pulido de granito" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-gem"/></svg>
+            <h3>Pulido de granito</h3>
+            <p>Desbaste y pulido por etapas para lograr un acabado parejo, resistente y de alto brillo.</p>
+          </div>
+        </article>
+        <!-- FOTO: assets/img/servicios/servicio-hormigon-pulido.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-hormigon-pulido.webp" alt="Hormigón pulido" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-building"/></svg>
+            <h3>Hormigón pulido</h3>
+            <p>Pisos industriales y comerciales con superficie lisa, densa y de fácil limpieza.</p>
+          </div>
+        </article>
+        <!-- FOTO: assets/img/servicios/servicio-restauracion.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-restauracion.webp" alt="Restauración de pisos" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-refresh"/></svg>
+            <h3>Restauración</h3>
+            <p>Recuperamos pisos dañados por el uso y el paso del tiempo, sin necesidad de reemplazarlos.</p>
+          </div>
+        </article>
+        <!-- FOTO: assets/img/servicios/servicio-cristalizado.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-cristalizado.webp" alt="Cristalizado de pisos" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-gem"/></svg>
+            <h3>Cristalizado</h3>
+            <p>Tratamiento que sella la superficie y potencia el brillo espejo en mármol y calcáreos.</p>
+          </div>
+        </article>
+        <!-- FOTO: assets/img/servicios/servicio-mantenimiento.webp -->
+        <article class="service">
+          <div class="service-img"><img src="assets/img/servicios/servicio-mantenimiento.webp" alt="Mantenimiento de pisos" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <svg class="service-ico"><use href="#i-shield"/></svg>
+            <h3>Mantenimiento</h3>
+            <p>Planes periódicos para conservar el brillo y extender la vida útil de tus pisos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ANTES Y DESPUÉS -->
+    <section class="section compare" id="antes-despues">
+      <div class="compare-text">
+        <span class="red-line"></span>
+        <h2>El antes y el después<br>se nota.</h2>
+        <p>Deslizá para ver cómo cambia una superficie después de nuestro trabajo: sin manchas, con luz y con una terminación pareja.</p>
+        <ul class="compare-points">
+          <li><svg class="ico"><use href="#i-shield"/></svg> Resultados garantizados</li>
+          <li><svg class="ico"><use href="#i-refresh"/></svg> Recuperación sin reemplazar el piso</li>
+          <li><svg class="ico"><use href="#i-building"/></svg> Trabajos en horarios que no frenan tu actividad</li>
+        </ul>
+      </div>
+
+      <div class="compare-box" id="compare" style="--pos:50%">
+        <!-- FOTO DESPUÉS: assets/img/antes-despues/despues.webp -->
+        <img class="compare-img compare-after" src="assets/img/antes-despues/despues.webp" alt="Piso después del pulido" onerror="this.remove()">
+        <!-- FOTO ANTES: assets/img/antes-despues/antes.webp -->
+        <img class="compare-img compare-before" src="assets/img/antes-despues/antes.webp" alt="Piso antes del pulido" onerror="this.remove()">
+        <span class="compare-tag tag-before">ANTES</span>
+        <span class="compare-tag tag-after">DESPUÉS</span>
+        <span class="compare-handle" aria-hidden="true"><b><svg class="ico"><use href="#i-arrow"/></svg></b></span>
+        <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
+    </section>
+
     <!-- CTA FINAL -->
     <!-- IMAGEN FONDO CTA: assets/img/cta/cta-piso.webp -->
-    <section class="cta" id="contacto">
+    <section class="cta" id="cta">
       <span class="cta-red" aria-hidden="true"></span>
       <div class="cta-panel">
         <div class="cta-text">
@@ -217,7 +311,118 @@
       </div>
     </section>
 
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto">
+      <div class="contact-info">
+        <span class="red-line"></span>
+        <h2>Pedí tu presupuesto</h2>
+        <p>Contanos qué necesitás y te respondemos a la brevedad. La visita y el asesoramiento no tienen costo.</p>
+
+        <ul class="contact-list">
+          <li><svg class="ico"><use href="#i-whatsapp"/></svg><span><strong>WhatsApp</strong><a data-wa href="#contacto">Escribinos ahora</a></span></li>
+          <li data-contact="telefono" hidden><svg class="ico"><use href="#i-phone"/></svg><span><strong>Teléfono</strong><a data-contact-link="tel" href="#"></a></span></li>
+          <li data-contact="email" hidden><svg class="ico"><use href="#i-mail"/></svg><span><strong>Email</strong><a data-contact-link="mailto" href="#"></a></span></li>
+          <li><svg class="ico"><use href="#i-pin"/></svg><span><strong>Zona de trabajo</strong>Quilmes, AMBA y todo el país</span></li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">Nombre y apellido</label>
+          <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="f-phone">Teléfono</label>
+          <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="11 1234 5678">
+        </div>
+        <div class="field">
+          <label for="f-service">Servicio</label>
+          <select id="f-service" name="service" required>
+            <option value="">Seleccioná un servicio</option>
+            <option>Pulido de mármol</option>
+            <option>Pulido de granito</option>
+            <option>Hormigón pulido</option>
+            <option>Restauración</option>
+            <option>Cristalizado</option>
+            <option>Mantenimiento</option>
+            <option>Otro / no estoy seguro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-type">Tipo de espacio</label>
+          <select id="f-type" name="type" required>
+            <option value="">Seleccioná una opción</option>
+            <option>Institución / organismo público</option>
+            <option>Empresa / comercio</option>
+            <option>Industria / depósito</option>
+            <option>Casa / particular</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-location">Localidad</label>
+          <input id="f-location" name="location" type="text" required placeholder="Ej: Quilmes">
+        </div>
+        <div class="field">
+          <label for="f-m2">Superficie aproximada (m²)</label>
+          <input id="f-m2" name="m2" type="text" placeholder="Opcional">
+        </div>
+        <div class="field field-full">
+          <label for="f-message">Contanos sobre tu proyecto</label>
+          <textarea id="f-message" name="message" rows="4" placeholder="Material del piso, estado actual, plazos..."></textarea>
+        </div>
+        <button class="btn btn-red field-full form-submit" type="submit">
+          <svg class="ico"><use href="#i-whatsapp"/></svg>
+          Enviar consulta por WhatsApp
+        </button>
+        <p class="form-note field-full">Al enviar se abre WhatsApp con tu consulta ya escrita.</p>
+      </form>
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#inicio" aria-label="Pulido Quilmes, inicio">
+          <img class="brand-symbol" src="assets/logo/pulidosquilmes.svg" alt="">
+          <span class="brand-name"><strong>PULIDO</strong><small>QUILMES</small></span>
+        </a>
+        <p>Pulido, restauración y mantenimiento de pisos para instituciones, empresas y particulares.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Enlaces">
+        <h3>Navegación</h3>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#antes-despues">Antes y después</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Servicios</h3>
+        <span>Pulido de mármol y granito</span>
+        <span>Hormigón pulido</span>
+        <span>Restauración</span>
+        <span>Cristalizado</span>
+        <span>Mantenimiento</span>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <a data-wa href="#contacto">WhatsApp</a>
+        <a data-contact="telefono" data-contact-link="tel" href="#" hidden></a>
+        <a data-contact="email" data-contact-link="mailto" href="#" hidden></a>
+        <a data-contact="instagram" data-contact-link="instagram" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+        <span>Quilmes · AMBA · Todo el país</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Pulido Quilmes. Todos los derechos reservados.</span>
+    </div>
+  </footer>
 
 </body>
 </html>
