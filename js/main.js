@@ -46,6 +46,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+
+  // Carrusel de clientes: duplica los logos para que el movimiento sea continuo
+  const marquee = document.querySelector('.clients-marquee');
+  const track = marquee && marquee.querySelector('.clients-list');
+
+  if (track) {
+    const originals = [...track.children];
+
+    const build = () => {
+      [...track.children].slice(originals.length).forEach(n => n.remove());
+      const setWidth = track.scrollWidth;
+      const copies = Math.max(1, Math.ceil(marquee.clientWidth / setWidth)) + 1;
+
+      for (let i = 0; i < copies; i++) {
+        originals.forEach(li => {
+          const clone = li.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        });
+      }
+
+      track.style.setProperty('--shift', setWidth + 'px');
+      track.style.animationDuration = Math.max(15, setWidth / 60) + 's';
+    };
+
+    build();
+    window.addEventListener('resize', build);
+    window.addEventListener('load', build);
+  }
+
   // Menú móvil
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.navigation');
