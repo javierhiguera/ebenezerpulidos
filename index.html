@@ -3,23 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Pulido Quilmes | Pulido, restauración y mantenimiento de pisos</title>
-
-  <meta
-    name="description"
-    content="Servicios de pulido, restauración y mantenimiento de pisos para espacios particulares, comerciales e institucionales en AMBA y todo el país."
-  >
-
+  <meta name="description" content="Soluciones profesionales en pulido y tratamiento de pisos para instituciones, empresas y particulares.">
   <meta name="theme-color" content="#17191B">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
@@ -27,534 +17,207 @@
 
 <body>
 
+  <!-- ÍCONOS (sprite SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 32 32">
+      <path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.5L3.3 28.8l6.5-1.7A12.7 12.7 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M11.4 9.6c-.4 0-.9.2-1.2.6-.6.7-1.2 1.7-.9 3 .4 1.6 1.5 3.4 3.3 5.1 2 1.8 4 2.7 5.6 2.9 1.2.1 2.2-.5 2.7-1.4.3-.5.3-1-.1-1.3l-2.2-1.4c-.4-.2-.8-.2-1.1.2l-.7.8c-1.2-.5-2.9-2-3.5-3.2l.7-.8c.3-.3.3-.8.1-1.1l-1.1-2.3c-.2-.4-.6-.6-1.1-.6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 48 48">
+      <path d="M13 8h22l9 12-20 22L4 20Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M4 20h40M17 8l-5 12 12 22 12-22-5-12M24 8v0" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M12 20 17 8h14l5 12-12 22Z" fill="currentColor" opacity=".25"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 48 48">
+      <path d="M40 24a16 16 0 0 1-27.6 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M8 24A16 16 0 0 1 35.6 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M37 5v9h-9M11 43v-9h9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48">
+      <path d="M24 4 7 10v13c0 10 7 17 17 21 10-4 17-11 17-21V10Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="m16 24 6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 48 48">
+      <path d="M8 44V6h22v38M30 18h10v26M4 44h40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M14 13h4v4h-4zM20 13h4v4h-4zM14 22h4v4h-4zM20 22h4v4h-4zM14 31h4v4h-4zM20 31h4v4h-4zM34 24h2v4h-2zM34 32h2v4h-2z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- HEADER -->
   <header class="header" id="inicio">
-    <div class="container nav-container">
+    <div class="nav-container">
 
       <a class="brand" href="#inicio" aria-label="Pulido Quilmes, inicio">
-        <span class="brand-symbol-wrap">
-          <img
-            class="brand-symbol"
-            src="assets/logo/pulidosquilmes.svg"
-            alt="Isotipo Pulido Quilmes"
-          >
-        </span>
-
+        <img class="brand-symbol" src="assets/logo/pulidosquilmes.svg" alt="">
         <span class="brand-name">
           <strong>PULIDO</strong>
           <small>QUILMES</small>
         </span>
       </a>
 
-      <button
-        class="menu-toggle"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="main-navigation"
-        type="button"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <span class="nav-divider" aria-hidden="true"></span>
 
       <nav class="navigation" id="main-navigation">
-        <a href="#servicios">Servicios</a>
+        <a class="is-active" href="#servicios">Servicios</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#clientes">Clientes</a>
         <a href="#empresa">Empresa</a>
-        <a href="#cobertura">Cobertura</a>
-        <a class="nav-contact" href="#contacto">Contactar</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-cta-mobile" data-wa href="#contacto">Solicitar presupuesto</a>
       </nav>
 
+      <span class="nav-divider nav-divider-right" aria-hidden="true"></span>
+
+      <a class="btn btn-red btn-wa" data-wa href="#contacto">
+        <svg class="ico"><use href="#i-whatsapp"/></svg>
+        Solicitar presupuesto
+      </a>
+
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation" type="button">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
   <main>
 
     <!-- HERO -->
-
     <section class="hero">
 
-      <div class="hero-background" aria-hidden="true"></div>
+      <!-- IMAGEN 1 (fondo): assets/img/hero/hero-pulido.webp -->
+      <div class="hero-bg" aria-hidden="true"></div>
 
-      <img
-        class="hero-worker"
-        src="assets/img/hero/hero-trabajador.webp"
-        alt=""
-        aria-hidden="true"
-        fetchpriority="high"
-      >
+      <!-- IMAGEN 2 (trabajador, transparente): assets/img/hero/hero-trabajador.webp -->
+      <img class="hero-worker" src="assets/img/hero/hero-trabajador.webp" alt="" aria-hidden="true" fetchpriority="high">
 
-      <div class="container hero-content">
+      <div class="hero-content">
+        <p class="eyebrow"><span>PULIDO · RESTAURACIÓN · MANTENIMIENTO</span><i></i></p>
 
-        <span class="eyebrow">
-          PULIDO · RESTAURACIÓN · MANTENIMIENTO
-        </span>
+        <h1>Recuperamos superficies.<br>Elevamos <em>espacios.</em></h1>
 
-        <h1>
-          Recuperamos superficies.
-          <span>Transformamos espacios.</span>
-        </h1>
-
-        <p>
-          Soluciones profesionales para el tratamiento, pulido
-          y restauración de pisos en espacios particulares e institucionales.
+        <p class="hero-text">
+          Soluciones profesionales en pulido y tratamiento de pisos<br>
+          para instituciones, empresas y particulares.
         </p>
 
         <div class="hero-actions">
-          <a href="#contacto" class="button button-primary">
+          <a href="#proyectos" class="btn btn-red">
+            Ver nuestros proyectos
+            <svg class="ico"><use href="#i-arrow"/></svg>
+          </a>
+          <span class="hero-sep" aria-hidden="true"></span>
+          <a href="#contacto" data-wa class="link-underline">
             Solicitar presupuesto
-          </a>
-
-          <a href="#proyectos" class="button button-outline">
-            Ver proyectos
+            <svg class="ico"><use href="#i-arrow"/></svg>
           </a>
         </div>
-
-        <div class="hero-caption">
-          <span class="status-dot"></span>
-          SERVICIOS EN AMBA Y TODO EL PAÍS
-        </div>
-
-      </div>
-
-      <div class="hero-index">01 / 04</div>
-
-    </section>
-
-    <!-- CLIENTES -->
-
-    <section class="trust-strip">
-      <div class="container trust-content">
-
-        <p>EXPERIENCIA EN ESPACIOS DE EXIGENCIA INSTITUCIONAL</p>
-
-        <div class="client-list">
-          <span>SUBTE</span>
-          <span>AEROLÍNEAS ARGENTINAS</span>
-          <span>CIUDAD DE BUENOS AIRES</span>
-          <span>ROSARIO</span>
-          <span>MUSEO DE BOCA JUNIORS</span>
-        </div>
-
       </div>
     </section>
 
-    <!-- SERVICIOS -->
-
-    <section class="section services" id="servicios">
-      <div class="container">
-
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">ÁREAS DE TRABAJO</span>
-            <h2>Qué hacemos sobre<br>cada superficie.</h2>
-          </div>
-
-          <p>
-            No todos los pisos responden de la misma manera.
-            El material, el desgaste y el uso del espacio determinan
-            qué tipo de intervención corresponde realizar.
-          </p>
-        </div>
-
-        <div class="services-grid">
-
-          <article class="service-card">
-
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M24 5 43 19 24 43 5 19 24 5Z"/>
-                <path d="M5 19H43M24 5 17 19 24 43 31 19 24 5Z"/>
-              </svg>
-            </div>
-
-            <h3>Pulido de pisos</h3>
-
-            <p>
-              Trabajo mecánico sobre superficies de piedra y otros
-              materiales compatibles para recuperar uniformidad
-              y mejorar su terminación.
-            </p>
-
-            <a href="#contacto">Consultar servicio <span>↗</span></a>
-
-          </article>
-
-          <article class="service-card">
-
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M40 17A17 17 0 0 0 10 12L6 17"/>
-                <path d="M6 8V17H15"/>
-                <path d="M8 31A17 17 0 0 0 38 36L42 31"/>
-                <path d="M42 40V31H33"/>
-              </svg>
-            </div>
-
-            <h3>Restauración</h3>
-
-            <p>
-              Intervenciones sobre pisos deteriorados para recuperar
-              sus condiciones y características, de acuerdo con
-              el material y el nivel de desgaste.
-            </p>
-
-            <a href="#contacto">Consultar servicio <span>↗</span></a>
-
-          </article>
-
-          <article class="service-card">
-
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M24 4 41 11V22C41 33 34 40 24 45 14 40 7 33 7 22V11L24 4Z"/>
-                <path d="M16 24 21 29 32 18"/>
-              </svg>
-            </div>
-
-            <h3>Mantenimiento</h3>
-
-            <p>
-              Acciones de conservación orientadas a controlar
-              el desgaste producido por el tránsito y el uso
-              cotidiano de las superficies.
-            </p>
-
-            <a href="#contacto">Consultar servicio <span>↗</span></a>
-
-          </article>
-
-          <article class="service-card service-card-dark">
-
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M7 43V17H19V43M19 43V7H41V43"/>
-                <path d="M12 23H14M12 29H14M12 35H14"/>
-                <path d="M25 14H28M33 14H36M25 21H28M33 21H36"/>
-                <path d="M25 28H28M33 28H36M25 35H28M33 35H36"/>
-                <path d="M4 43H44"/>
-              </svg>
-            </div>
-
-            <h3>Trabajos institucionales y comerciales</h3>
-
-            <p>
-              Intervenciones en edificios, instalaciones comerciales
-              y espacios de uso público, con planificación según
-              las características de cada lugar.
-            </p>
-
-            <a href="#contacto">Consultar servicio <span>↗</span></a>
-
-          </article>
-
-        </div>
+    <!-- FRANJA DE SERVICIOS -->
+    <section class="strip" id="servicios">
+      <ul class="strip-list">
+        <li>
+          <svg class="strip-ico"><use href="#i-gem"/></svg>
+          <div><strong>Pulido de pisos</strong><span>Mármol, granito, hormigón</span></div>
+        </li>
+        <li>
+          <svg class="strip-ico"><use href="#i-refresh"/></svg>
+          <div><strong>Restauración</strong><span>Recuperamos el brillo original</span></div>
+        </li>
+        <li>
+          <svg class="strip-ico"><use href="#i-shield"/></svg>
+          <div><strong>Mantenimiento</strong><span>Mayor vida útil</span></div>
+        </li>
+        <li>
+          <svg class="strip-ico"><use href="#i-building"/></svg>
+          <div><strong>Trabajos institucionales</strong><span>y comerciales</span></div>
+        </li>
+      </ul>
+      <div class="strip-badge" id="empresa">
+        <p>Calidad y experiencia<br>en cada proyecto.</p>
       </div>
     </section>
 
     <!-- PROYECTOS -->
+    <section class="projects" id="proyectos">
+      <div class="projects-intro">
+        <span class="red-line"></span>
+        <h2>Proyectos<br>Realizados</h2>
+        <p>Trabajos de alto nivel en instituciones,<br>empresas y espacios emblemáticos.</p>
+        <a href="#proyectos" class="btn btn-dark btn-sm">
+          Ver más proyectos
+          <svg class="ico"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
 
-    <section class="section projects" id="proyectos">
-      <div class="container">
-
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">REFERENCIAS INSTITUCIONALES</span>
-            <h2>Entornos con<br>exigencias distintas.</h2>
-          </div>
-
-          <p>
-            Referencias vinculadas a espacios de transporte,
-            actividad comercial y uso cultural. Cada entorno
-            presenta condiciones operativas particulares.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-
-          <article class="project-card project-large">
-
-            <div class="project-image project-image-one">
-              <span class="project-category">TRANSPORTE</span>
-            </div>
-
-            <div class="project-info">
-              <div>
-                <h3>Subte</h3>
-                <p>Referencia institucional</p>
-              </div>
-
-              <span class="project-arrow">↗</span>
-            </div>
-
-          </article>
-
-          <article class="project-card">
-
-            <div class="project-image project-image-two">
-              <span class="project-category">AERONÁUTICA</span>
-            </div>
-
-            <div class="project-info">
-              <div>
-                <h3>Aerolíneas Argentinas</h3>
-                <p>Referencia institucional</p>
-              </div>
-
-              <span class="project-arrow">↗</span>
-            </div>
-
-          </article>
-
-          <article class="project-card">
-
-            <div class="project-image project-image-three">
-              <span class="project-category">ESPACIOS CULTURALES</span>
-            </div>
-
-            <div class="project-info">
-              <div>
-                <h3>Museo de Boca Juniors</h3>
-                <p>Referencia institucional</p>
-              </div>
-
-              <span class="project-arrow">↗</span>
-            </div>
-
-          </article>
-
-        </div>
-
-        <p class="project-note">
-          Las referencias institucionales se presentan como antecedentes.
-          Las fotografías y descripciones específicas se incorporarán
-          una vez documentadas y autorizadas.
-        </p>
-
+      <div class="projects-grid">
+        <!-- FOTO 1: assets/img/proyectos/proyecto-subte.webp -->
+        <figure class="project">
+          <img src="assets/img/proyectos/proyecto-subte.webp" alt="Pulido de pisos en estación de Subte" loading="lazy" onerror="this.remove()">
+          <figcaption>Subte</figcaption>
+        </figure>
+        <!-- FOTO 2: assets/img/proyectos/proyecto-aerolineas-argentinas.webp -->
+        <figure class="project">
+          <img src="assets/img/proyectos/proyecto-aerolineas-argentinas.webp" alt="Pulido de pisos en Aerolíneas Argentinas" loading="lazy" onerror="this.remove()">
+          <figcaption>Aerolíneas Argentinas</figcaption>
+        </figure>
+        <!-- FOTO 3: assets/img/proyectos/proyecto-museo-boca-juniors.webp -->
+        <figure class="project">
+          <img src="assets/img/proyectos/proyecto-museo-boca-juniors.webp" alt="Pulido de pisos en el Museo de Boca Juniors" loading="lazy" onerror="this.remove()">
+          <figcaption>Museo de Boca Juniors</figcaption>
+        </figure>
+        <!-- FOTO 4: assets/img/proyectos/proyecto-ciudad-de-buenos-aires.webp -->
+        <figure class="project">
+          <img src="assets/img/proyectos/proyecto-ciudad-de-buenos-aires.webp" alt="Pulido de pisos en edificio de la Ciudad de Buenos Aires" loading="lazy" onerror="this.remove()">
+          <figcaption>Ciudad de Buenos Aires</figcaption>
+        </figure>
+        <!-- FOTO 5: assets/img/proyectos/proyecto-rosario.webp -->
+        <figure class="project">
+          <img src="assets/img/proyectos/proyecto-rosario.webp" alt="Pulido de pisos en Rosario" loading="lazy" onerror="this.remove()">
+          <figcaption>Rosario</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- EMPRESA -->
-
-    <section class="section company" id="empresa">
-      <div class="container company-grid">
-
-        <div class="company-visual">
-          <div class="company-visual-inner">
-            <span>CRITERIO TÉCNICO</span>
-            <strong>CONOCER<br>PARA INTERVENIR.</strong>
-            <small>PULIDO QUILMES</small>
-          </div>
-        </div>
-
-        <div class="company-content">
-
-          <span class="eyebrow">NUESTRA FORMA DE TRABAJAR</span>
-
-          <h2>El trabajo empieza antes de intervenir el piso.</h2>
-
-          <p>
-            Cada superficie presenta características propias.
-            Antes de definir un procedimiento, es necesario conocer
-            el material, identificar su estado y considerar
-            las condiciones en las que se utiliza.
-          </p>
-
-          <p>
-            Esa evaluación permite establecer el alcance del trabajo
-            y determinar qué tratamiento resulta compatible
-            con cada situación.
-          </p>
-
-          <div class="company-points">
-
-            <div>
-              <strong>MATERIAL</strong>
-              <span>Identificación del tipo de superficie y sus características.</span>
-            </div>
-
-            <div>
-              <strong>CONDICIÓN</strong>
-              <span>Evaluación del desgaste, deterioro y estado general.</span>
-            </div>
-
-            <div>
-              <strong>INTERVENCIÓN</strong>
-              <span>Definición del tratamiento y planificación del trabajo.</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
+    <!-- CLIENTES -->
+    <section class="clients" id="clientes">
+      <h2>Nuestros clientes</h2>
+      <span class="clients-sep" aria-hidden="true"></span>
+      <ul class="clients-list">
+        <!-- LOGO 1: assets/img/clientes/cliente-subte.png -->
+        <li><span class="logo-fallback">Subte</span><img src="assets/img/clientes/cliente-subte.png" alt="Subte" onerror="this.remove()"></li>
+        <!-- LOGO 2: assets/img/clientes/cliente-aerolineas-argentinas.png -->
+        <li><span class="logo-fallback">Aerolíneas Argentinas</span><img src="assets/img/clientes/cliente-aerolineas-argentinas.png" alt="Aerolíneas Argentinas" onerror="this.remove()"></li>
+        <!-- LOGO 3: assets/img/clientes/cliente-boca-juniors.png -->
+        <li><span class="logo-fallback">CABJ</span><img src="assets/img/clientes/cliente-boca-juniors.png" alt="Boca Juniors" onerror="this.remove()"></li>
+        <!-- LOGO 4: assets/img/clientes/cliente-rosario.png -->
+        <li><span class="logo-fallback">Rosario=</span><img src="assets/img/clientes/cliente-rosario.png" alt="Municipalidad de Rosario" onerror="this.remove()"></li>
+        <!-- LOGO 5: assets/img/clientes/cliente-buenos-aires-ciudad.png -->
+        <li><span class="logo-fallback">BA Ciudad</span><img src="assets/img/clientes/cliente-buenos-aires-ciudad.png" alt="Buenos Aires Ciudad" onerror="this.remove()"></li>
+      </ul>
     </section>
 
-    <!-- COBERTURA -->
-
-    <section class="coverage" id="cobertura">
-      <div class="container coverage-content">
-
-        <div>
-          <span class="eyebrow">ÁREA DE TRABAJO</span>
-          <h2>De Quilmes<br>a nuevos destinos.</h2>
+    <!-- CTA FINAL -->
+    <!-- IMAGEN FONDO CTA: assets/img/cta/cta-piso.webp -->
+    <section class="cta" id="contacto">
+      <span class="cta-red" aria-hidden="true"></span>
+      <div class="cta-panel">
+        <div class="cta-text">
+          <h2>¿Tenés un proyecto en mente?</h2>
+          <p>Hablemos. Te asesoramos sin cargo.</p>
         </div>
-
-        <div class="coverage-description">
-
-          <p>
-            Trabajamos en el Área Metropolitana de Buenos Aires
-            y coordinamos proyectos en otras localidades del país.
-            La logística se organiza según la ubicación
-            y las características de cada intervención.
-          </p>
-
-          <a href="#contacto" class="button button-primary">
-            Consultar cobertura
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-
-    <section class="section contact" id="contacto">
-      <div class="container contact-grid">
-
-        <div>
-
-          <span class="eyebrow">CONTACTO</span>
-
-          <h2>Contanos qué<br>necesitás resolver.</h2>
-
-          <p>
-            Indicá qué tipo de superficie necesitás intervenir,
-            dónde se encuentra y qué condiciones presenta.
-            Con esos datos podremos conocer mejor el alcance
-            del trabajo solicitado.
-          </p>
-
-        </div>
-
-        <form class="contact-form" id="contact-form">
-
-          <label for="name">Nombre</label>
-
-          <input
-            id="name"
-            name="name"
-            type="text"
-            placeholder="Tu nombre"
-            required
-          >
-
-          <label for="service">Tipo de trabajo</label>
-
-          <select id="service" name="service" required>
-            <option value="">Seleccionar tipo de trabajo</option>
-            <option>Pulido de pisos</option>
-            <option>Restauración</option>
-            <option>Mantenimiento</option>
-            <option>Trabajos institucionales y comerciales</option>
-            <option>Otro</option>
-          </select>
-
-          <label for="location">Localidad</label>
-
-          <input
-            id="location"
-            name="location"
-            type="text"
-            placeholder="¿Dónde se encuentra el trabajo?"
-            required
-          >
-
-          <label for="message">Descripción del proyecto</label>
-
-          <textarea
-            id="message"
-            name="message"
-            rows="4"
-            placeholder="Tipo de piso, superficie aproximada y trabajo requerido"
-          ></textarea>
-
-          <button type="submit" class="button button-primary">
-            Enviar consulta por WhatsApp
-          </button>
-
-          <small>La consulta se enviará mediante WhatsApp.</small>
-
-        </form>
-
+        <span class="cta-sep" aria-hidden="true"></span>
+        <a class="cta-wa" data-wa href="#contacto">
+          <svg class="ico ico-lg"><use href="#i-whatsapp"/></svg>
+          <span>Escribinos por WhatsApp</span>
+          <b class="cta-round"><svg class="ico"><use href="#i-arrow"/></svg></b>
+        </a>
       </div>
     </section>
 
   </main>
-
-  <!-- FOOTER -->
-
-  <footer class="footer">
-
-    <div class="container footer-main">
-
-      <a class="brand brand-footer" href="#inicio" aria-label="Pulido Quilmes, inicio">
-
-        <span class="brand-symbol-wrap">
-          <img
-            class="brand-symbol"
-            src="assets/logo/pulidosquilmes.svg"
-            alt="Isotipo Pulido Quilmes"
-          >
-        </span>
-
-        <span class="brand-name">
-          <strong>PULIDO</strong>
-          <small>QUILMES</small>
-        </span>
-
-      </a>
-
-      <p>Tratamiento, recuperación y conservación de superficies.</p>
-
-      <a href="#inicio">VOLVER ARRIBA ↑</a>
-
-    </div>
-
-    <div class="container footer-bottom">
-      <span>
-        © <span id="year"></span> Pulido Quilmes. Todos los derechos reservados.
-      </span>
-    </div>
-
-  </footer>
-
-  <!-- FIRMA TAGBACK -->
-
-  <div class="tagback-footer">
-
-    <span class="tagback-credit">Desarrollado por</span>
-
-    <a
-      href="https://tagback.com.ar/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="TAGBACK - Diseño y desarrollo web"
-    >
-
-      <span class="tagback-logo-wrap">
-        <img src="assets/tagback/tagback.svg" alt="">
-      </span>
-
-      <span>TAGBACK</span>
-
-    </a>
-
-  </div>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 
 </body>
 </html>
