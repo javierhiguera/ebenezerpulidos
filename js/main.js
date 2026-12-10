@@ -5,7 +5,7 @@ const CONFIG = {
   mensaje: 'Hola, quiero solicitar un presupuesto.',
   telefono: '',   // Visible en la web. Ej: '11 1234 5678' (opcional)
   email: '',      // Ej: 'info@tudominio.com' (opcional)
-  instagram: '',  // Usuario sin @. Ej: 'pulidoquilmes' (opcional)
+  instagram: '',  // Usuario sin @. Ej: 'ebenezerpulidos' (opcional)
 };
 
 document.addEventListener('DOMContentLoaded', () => {
