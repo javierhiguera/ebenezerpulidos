@@ -364,7 +364,7 @@ img { display: block; max-width: 100%; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (min-width: 901px) and (max-width: 1000px) {
+@media (min-width: 901px) and (max-width: 1060px) {
   .btn-wa { display: none; }
 }
 
