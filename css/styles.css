@@ -97,30 +97,35 @@ img { display: block; max-width: 100%; }
 .menu-toggle { display: none; }
 
 /* ---------- HERO ---------- */
+/* Las dos imágenes tienen el mismo tamaño y se dibujan en la misma posición:
+   el fondo se recorta dentro del hero y el trabajador (capa de arriba)
+   sobresale por encima del menú. */
 .hero {
+  --hero-h: 42vw;       /* alto de la ventana del hero */
+  --img-top: -4.4vw;    /* cuánto sube la imagen (define cuánto sobresale la cabeza) */
+  --poke: 12vw;         /* margen superior donde el trabajador puede sobresalir */
   position: relative;
-  height: clamp(400px, 26vw, 560px);
+  height: var(--hero-h);
   background: #1b1c1d;
 }
 
-.hero-bg {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(18,18,19,.94) 0%, rgba(18,18,19,.82) 42%, rgba(18,18,19,.25) 72%, rgba(18,18,19,.05) 100%),
-    url('../assets/img/hero/hero-pulido.webp') 0% 62% / 200% auto no-repeat;
-  /* Se usa la mitad izquierda de la imagen (sin el trabajador) como fondo. */
+.hero-bg { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg img {
+  position: absolute; left: 0; top: var(--img-top);
+  width: 100%; height: auto; max-width: none;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14,15,16,.94) 0%, rgba(14,15,16,.84) 34%, rgba(14,15,16,.35) 52%, rgba(14,15,16,0) 66%);
 }
 
-/* El trabajador sobresale por encima del menú */
 .hero-worker {
-  position: absolute;
-  z-index: 30;
-  pointer-events: none;
-  width: 53.4vw;
-  max-width: none;
-  left: 43.2vw;
-  top: -4.75vw;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .35));
+  position: absolute; left: 0; right: 0; bottom: 0; top: calc(-1 * var(--poke));
+  z-index: 30; overflow: hidden; pointer-events: none;
+}
+.hero-worker img {
+  position: absolute; left: 0; top: calc(var(--poke) + var(--img-top));
+  width: 100%; height: auto; max-width: none;
 }
 
 .hero-content {
@@ -331,6 +336,15 @@ img { display: block; max-width: 100%; }
 .footer-col [hidden] { display: none; }
 .footer-bottom { border-top: 1px solid #d8d8d8; padding: 20px 0; font-size: 13px; color: #666; }
 
+/* ---------- PANTALLAS CHICAS DE ESCRITORIO ---------- */
+@media (max-width: 1400px) {
+  .nav-divider { margin: 0 24px 0 32px; }
+  .nav-divider-right { margin: 0 20px 0 auto; }
+  .navigation { gap: 22px; }
+  .strip-badge { padding-left: 56px; }
+  .strip-badge p { font-size: 15px; }
+}
+
 /* ---------- TABLET ---------- */
 @media (max-width: 1100px) {
   .brand-name strong { font-size: 32px; }
@@ -377,14 +391,14 @@ img { display: block; max-width: 100%; }
   .navigation a.is-active { color: var(--red); }
   .nav-cta-mobile { display: block; background: var(--red); color: #fff !important; text-align: center; }
 
-  .hero { height: auto; min-height: 560px; overflow: hidden; }
-  .hero-bg { background-size: auto 100%, 330% auto; background-position: 0 0, 0% 80%; }
-  .hero-worker {
-    width: 92vw; left: auto; right: -22vw; top: auto; bottom: -2vw;
-    opacity: .95;
-  }
-  .hero-content { padding: 48px var(--pad) 64px; justify-content: flex-start; }
+  .hero { height: auto; overflow: hidden; }
+  .hero-worker { display: none; }
+  .hero-bg { top: auto; height: 96vw; }
+  .hero-bg img { width: 210vw; left: -96vw; top: -3vw; }
+  .hero-bg::after { background: linear-gradient(180deg, #1b1c1d 0%, rgba(27,28,29,.65) 18%, rgba(27,28,29,0) 45%); }
+  .hero-content { height: auto; padding: 40px var(--pad) 98vw; justify-content: flex-start; }
   .hero h1 { font-size: 38px; }
+  .eyebrow i { display: none; }
   .hero-text br { display: none; }
   .hero-actions { flex-wrap: wrap; gap: 18px; }
   .hero-sep { display: none; }
