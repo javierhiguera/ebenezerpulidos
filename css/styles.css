@@ -1,3 +1,4 @@
+
 :root {
   --red: #E01618;
   --red-dark: #B90F12;
@@ -266,7 +267,7 @@ img { display: block; max-width: 100%; }
 .clients-track {
   display: flex;
   width: max-content;
-  animation: clients-scroll 28s linear infinite;
+  animation: clients-scroll 50s linear infinite;
 }
 
 .clients-list {
@@ -461,7 +462,7 @@ img { display: block; max-width: 100%; }
   .clients h2 { padding: 0; }
   .clients-sep { display: none; }
   .clients-marquee { width: 100%; overflow: hidden; }
-  .clients-track { animation-duration: 24s; }
+  .clients-track { animation-duration: 50s; }
   .clients-list {
     justify-content: flex-start;
     gap: 28px;
