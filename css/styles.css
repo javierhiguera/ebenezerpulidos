@@ -95,13 +95,10 @@ img { display: block; max-width: 100%; }
 .menu-toggle { display: none; }
 
 /* ---------- HERO ---------- */
-/* Las dos imágenes tienen el mismo tamaño y se dibujan en la misma posición:
-   el fondo se recorta dentro del hero y el trabajador (capa de arriba)
-   sobresale por encima del menú. */
 .hero {
-  --hero-h: 42vw;       /* alto de la ventana del hero */
-  --img-top: -4.4vw;    /* cuánto sube la imagen (define cuánto sobresale la cabeza) */
-  --poke: 12vw;         /* margen superior donde el trabajador puede sobresalir */
+  --hero-h: 42vw;
+  --img-top: -4.4vw;
+  --poke: 12vw;
   position: relative;
   height: var(--hero-h);
   background: #1b1c1d;
@@ -236,44 +233,71 @@ img { display: block; max-width: 100%; }
 }
 .project:first-child figcaption { font-size: 17px; font-weight: 600; padding: 12px 20px; border-left: 4px solid var(--red); }
 
-/* ---------- CLIENTES (carrusel en una línea) ---------- */
+/* ---------- CLIENTES ---------- */
 .clients {
   display: flex;
   align-items: center;
-  height: 96px;
-  padding: 0 clamp(20px, 4.1vw, 80px);
+  min-height: 112px;
+  padding: 24px clamp(20px, 4.1vw, 80px);
   background: #262627;
   color: #fff;
 }
-.clients h2 { font-size: 18px; font-weight: 600; flex: none; }
-.clients-sep { width: 1px; height: 40px; background: rgba(255, 255, 255, .45); margin: 0 clamp(24px, 4vw, 70px); flex: none; }
+
+.clients h2 {
+  font-size: 18px;
+  font-weight: 600;
+  flex: none;
+}
+
+.clients-sep {
+  width: 1px;
+  height: 44px;
+  background: rgba(255, 255, 255, .45);
+  margin: 0 clamp(24px, 4vw, 70px);
+  flex: none;
+}
 
 .clients-marquee {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+
 .clients-list {
   display: flex;
   align-items: center;
-  width: max-content;
-  animation: marquee 30s linear infinite;
+  justify-content: space-around;
+  gap: clamp(18px, 3vw, 48px);
+  width: 100%;
 }
-.clients-marquee:hover .clients-list { animation-play-state: paused; }
-.clients-list li { flex: none; display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 clamp(28px, 3.6vw, 64px); }
-.clients-list img { height: 100%; width: auto; max-width: 170px; object-fit: contain; filter: brightness(0) invert(1); }
-.logo-fallback { font-size: 24px; font-weight: 600; letter-spacing: -.5px; color: #fff; white-space: nowrap; }
-.clients-list li:has(img) .logo-fallback { display: none; }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-1 * var(--shift, 50%))); }
+.clients-list li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .clients-list { animation: none; }
-  .clients-marquee { overflow-x: auto; }
+
+.clients-list img {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: min(100%, 160px);
+  object-fit: contain;
+}
+
+/* PNG con transparencia: versión monocromática blanca. */
+.clients-list img:not(.logo-rosario) {
+  filter: brightness(0) invert(1);
+}
+
+/* ROS.jpg conserva sus colores originales. */
+.clients-list img.logo-rosario {
+  max-width: min(100%, 170px);
+  height: 54px;
+  filter: none;
+  object-fit: contain;
 }
 
 /* ---------- SECCIONES GENERALES ---------- */
@@ -360,7 +384,6 @@ img { display: block; max-width: 100%; }
   .strip-list span { font-size: 12px; }
   .strip-ico { width: 34px; height: 34px; }
   .strip-badge p { font-size: 14px; }
-  .logo-fallback { font-size: 20px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -418,11 +441,30 @@ img { display: block; max-width: 100%; }
   .projects-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px; grid-auto-rows: 170px; }
   .project:first-child { grid-column: span 2; grid-row: span 1; }
 
-  .clients { flex-direction: column; align-items: flex-start; height: auto; padding: 24px 0; gap: 14px; }
-  .clients h2 { padding: 0 20px; }
+  .clients {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 18px;
+  }
+  .clients h2 { padding: 0; }
   .clients-sep { display: none; }
-  .clients-marquee { width: 100%; }
-  .clients-list li { height: 40px; padding: 0 24px; }
+  .clients-marquee { width: 100%; overflow-x: auto; }
+  .clients-list {
+    justify-content: flex-start;
+    gap: 28px;
+    width: max-content;
+    min-width: 100%;
+  }
+  .clients-list li {
+    flex: 0 0 110px;
+    height: 48px;
+  }
+  .clients-list img {
+    height: 38px;
+    max-width: 110px;
+  }
+  .clients-list img.logo-rosario { height: 46px; }
 
   .strip-list li { white-space: normal; }
 
