@@ -1,3 +1,4 @@
+
 :root {
   --red: #E01618;
   --red-dark: #B90F12;
@@ -29,7 +30,7 @@ img { display: block; max-width: 100%; }
 .ico { width: 20px; height: 20px; flex: none; }
 .ico-lg { width: 36px; height: 36px; }
 
-/* ---------- BOTONES ---------- */
+/* BOTONES */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -49,7 +50,7 @@ img { display: block; max-width: 100%; }
 .btn-wa { height: 52px; padding: 0 28px 0 22px; gap: 12px; font-size: 15px; }
 .btn-wa .ico { width: 26px; height: 26px; }
 
-/* ---------- HEADER ---------- */
+/* HEADER */
 .header {
   position: relative;
   z-index: 20;
@@ -94,7 +95,7 @@ img { display: block; max-width: 100%; }
 
 .menu-toggle { display: none; }
 
-/* ---------- HERO ---------- */
+/* HERO */
 .hero {
   --hero-h: 42vw;
   --img-top: -4.4vw;
@@ -168,7 +169,7 @@ img { display: block; max-width: 100%; }
 }
 .link-underline .ico { width: 16px; height: 16px; }
 
-/* ---------- FRANJA DE SERVICIOS ---------- */
+/* FRANJA DE SERVICIOS */
 .strip {
   position: relative;
   display: flex;
@@ -200,7 +201,7 @@ img { display: block; max-width: 100%; }
 }
 .strip-badge p { font-size: 17px; font-weight: 700; line-height: 1.25; }
 
-/* ---------- PROYECTOS ---------- */
+/* PROYECTOS */
 .projects {
   padding: clamp(48px, 5vw, 84px) clamp(20px, 4.1vw, 80px);
   background: linear-gradient(180deg, #f3f3f3, #e9e9e9);
@@ -233,7 +234,7 @@ img { display: block; max-width: 100%; }
 }
 .project:first-child figcaption { font-size: 17px; font-weight: 600; padding: 12px 20px; border-left: 4px solid var(--red); }
 
-/* ---------- CLIENTES ---------- */
+/* CLIENTES */
 .clients {
   display: flex;
   align-items: center;
@@ -260,6 +261,13 @@ img { display: block; max-width: 100%; }
 .clients-marquee {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
+}
+
+.clients-track {
+  display: flex;
+  width: max-content;
+  animation: clients-scroll 28s linear infinite;
 }
 
 .clients-list {
@@ -267,12 +275,13 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-around;
   gap: clamp(18px, 3vw, 48px);
-  width: 100%;
+  width: max-content;
+  flex: none;
+  padding-right: clamp(18px, 3vw, 48px);
 }
 
 .clients-list li {
-  flex: 1;
-  min-width: 0;
+  flex: 0 0 160px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,30 +292,33 @@ img { display: block; max-width: 100%; }
   display: block;
   width: auto;
   height: 44px;
-  max-width: min(100%, 160px);
+  max-width: 160px;
   object-fit: contain;
-}
-
-/* PNG con transparencia: versión monocromática blanca. */
-.clients-list img:not(.logo-rosario) {
-  filter: brightness(0) invert(1);
-}
-
-/* ROS.jpg conserva sus colores originales. */
-.clients-list img.logo-rosario {
-  max-width: min(100%, 170px);
-  height: 54px;
   filter: none;
+}
+
+.clients-list img.logo-rosario {
+  max-width: 170px;
+  height: 54px;
   object-fit: contain;
 }
 
-/* ---------- SECCIONES GENERALES ---------- */
+.clients-marquee:hover .clients-track {
+  animation-play-state: paused;
+}
+
+@keyframes clients-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECCIONES GENERALES */
 .section { padding: clamp(56px, 6vw, 100px) clamp(20px, 4.1vw, 80px); }
 .section-head { max-width: 640px; margin-bottom: 40px; }
 .section h2 { font-size: clamp(28px, 2.6vw, 46px); font-weight: 800; line-height: 1.06; letter-spacing: -.8px; color: var(--black); }
 .section-head p { margin-top: 14px; font-size: 16px; color: #444; }
 
-/* ---------- ANTES Y DESPUÉS ---------- */
+/* ANTES Y DESPUÉS */
 .compare { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(30px, 5vw, 80px); align-items: center; background: linear-gradient(180deg, #f3f3f3, #e7e7e7); }
 .compare-text p { margin: 16px 0 0; font-size: 16px; color: #444; max-width: 460px; }
 
@@ -330,7 +342,7 @@ img { display: block; max-width: 100%; }
 .compare-handle .ico { width: 22px; height: 22px; }
 .compare-range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
-/* ---------- CONTACTO ---------- */
+/* CONTACTO */
 .contact { background: #fff; }
 
 .contact-head { max-width: 960px; margin: 0 auto 26px; }
@@ -348,7 +360,7 @@ img { display: block; max-width: 100%; }
 .field textarea { resize: vertical; }
 .form-submit { justify-content: center; border: 0; cursor: pointer; height: 56px; font-family: inherit; }
 
-/* ---------- FOOTER ---------- */
+/* FOOTER */
 .footer { background: #f1f1f1; color: #333; border-top: 4px solid var(--red); padding: 48px clamp(20px, 4.1vw, 80px) 0; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 40px; padding-bottom: 44px; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
@@ -358,7 +370,7 @@ img { display: block; max-width: 100%; }
 .footer-col [hidden] { display: none; }
 .footer-bottom { border-top: 1px solid #d8d8d8; padding: 20px 0; font-size: 13px; color: #666; }
 
-/* ---------- PANTALLAS CHICAS DE ESCRITORIO ---------- */
+/* PANTALLAS CHICAS DE ESCRITORIO */
 @media (max-width: 1400px) {
   .brand-name { font-size: 26px; }
   .brand-symbol { height: 50px; }
@@ -369,7 +381,7 @@ img { display: block; max-width: 100%; }
   .strip-badge p { font-size: 15px; }
 }
 
-/* ---------- TABLET ---------- */
+/* TABLET */
 @media (max-width: 1100px) {
   .brand-name { font-size: 22px; }
   .nav-divider { display: none; }
@@ -391,7 +403,7 @@ img { display: block; max-width: 100%; }
   .btn-wa { display: none; }
 }
 
-/* ---------- MÓVIL ---------- */
+/* MÓVIL */
 @media (max-width: 900px) {
   :root { --header-h: 74px; --pad: 20px; }
 
@@ -449,12 +461,13 @@ img { display: block; max-width: 100%; }
   }
   .clients h2 { padding: 0; }
   .clients-sep { display: none; }
-  .clients-marquee { width: 100%; overflow-x: auto; }
+  .clients-marquee { width: 100%; overflow: hidden; }
+  .clients-track { animation-duration: 24s; }
   .clients-list {
     justify-content: flex-start;
     gap: 28px;
     width: max-content;
-    min-width: 100%;
+    padding-right: 28px;
   }
   .clients-list li {
     flex: 0 0 110px;
@@ -471,4 +484,8 @@ img { display: block; max-width: 100%; }
   .compare { grid-template-columns: 1fr; }
   .contact-form { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-track { animation: none; }
 }
