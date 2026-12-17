@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 16px;
       background: rgba(0, 0, 0, .82);
       opacity: 0;
       visibility: hidden;
@@ -289,9 +289,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     .project-modal-dialog {
       position: relative;
+      display: flex;
+      flex-direction: column;
       width: min(100%, 1000px);
-      max-height: 90vh;
-      overflow-y: auto;
+      height: min(760px, calc(100dvh - 32px));
+      max-height: calc(100dvh - 32px);
+      overflow: hidden;
       background: #f4f4f4;
       box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
       transform: translateY(12px);
@@ -307,7 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 20px 24px;
+      flex: 0 0 auto;
+      padding: 14px 22px;
       border-bottom: 1px solid #ddd;
     }
 
@@ -337,12 +341,21 @@ document.addEventListener('DOMContentLoaded', () => {
       color: #fff;
     }
 
+    .project-modal-content {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .project-modal-image-wrap {
       position: relative;
       display: grid;
+      flex: 1 1 auto;
       place-items: center;
-      min-height: 220px;
-      max-height: 65vh;
+      min-height: 0;
       overflow: hidden;
       background: #222;
     }
@@ -350,12 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
     .project-modal-image {
       display: block;
       width: 100%;
-      max-height: 65vh;
+      height: 100%;
+      min-height: 0;
       object-fit: contain;
     }
 
     .project-modal-empty {
-      padding: 60px 24px;
+      padding: 30px 24px;
       color: #444;
       text-align: center;
       font-size: 15px;
@@ -363,16 +377,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     .project-modal-thumbnails {
       display: flex;
+      flex: 0 0 auto;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 14px;
+      padding: 10px;
       background: #e8e8e8;
     }
 
     .project-modal-thumbnail {
       width: 76px;
-      height: 54px;
+      height: 48px;
       padding: 0;
       overflow: hidden;
       border: 2px solid transparent;
@@ -392,10 +407,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     .project-modal-footer {
       display: flex;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px 24px;
+      padding: 12px 22px;
+      border-top: 1px solid #ddd;
     }
 
     .project-modal-footer p {
@@ -413,26 +430,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
     @media (max-width: 600px) {
       .project-modal {
-        padding: 12px;
+        padding: 8px;
+      }
+
+      .project-modal-dialog {
+        width: 100%;
+        height: calc(100dvh - 16px);
+        max-height: calc(100dvh - 16px);
       }
 
       .project-modal-header {
-        padding: 16px;
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .project-modal-title {
+        font-size: 17px;
+        line-height: 1.2;
+      }
+
+      .project-modal-close {
+        width: 36px;
+        height: 36px;
       }
 
       .project-modal-footer {
         align-items: stretch;
         flex-direction: column;
-        padding: 16px;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .project-modal-footer p {
+        font-size: 12px;
       }
 
       .project-modal-footer .btn {
         width: 100%;
+        height: 44px;
       }
 
       .project-modal-thumbnail {
-        width: 62px;
-        height: 46px;
+        width: 58px;
+        height: 42px;
+      }
+
+      .project-modal-thumbnails {
+        gap: 5px;
+        padding: 7px;
       }
     }
   `;
@@ -517,6 +562,8 @@ document.addEventListener('DOMContentLoaded', () => {
       mainImage.className = 'project-modal-image';
       mainImage.src = project.images[0].src;
       mainImage.alt = project.images[0].alt;
+      mainImage.decoding = 'async';
+      mainImage.fetchPriority = 'high';
 
       mainImage.addEventListener('error', () => {
         mainImage.remove();
@@ -549,7 +596,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         thumbnail.src = image.src;
         thumbnail.alt = '';
-        thumbnail.loading = 'lazy';
+        thumbnail.loading = 'eager';
+        thumbnail.decoding = 'async';
 
         button.appendChild(thumbnail);
 
@@ -602,6 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mainImage.src = project.images[0].src;
       mainImage.alt = project.images[0].alt;
       mainImage.loading = 'lazy';
+      mainImage.decoding = 'async';
 
       mainImage.addEventListener('error', () => {
         mainImage.hidden = true;
@@ -629,6 +678,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  const preloadProjectImages = () => {
+    projectData.forEach(project => {
+      project.images.slice(1).forEach(image => {
+        const preload = new Image();
+        preload.src = image.src;
+      });
+    });
+  };
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(preloadProjectImages, { timeout: 2500 });
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(preloadProjectImages, 500);
+    }, { once: true });
+  }
 
   closeButton.addEventListener('click', closeModal);
 
