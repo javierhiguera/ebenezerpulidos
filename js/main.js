@@ -1,3 +1,4 @@
+
 'use strict';
 
 const CONFIG = {
@@ -147,353 +148,248 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const projectData = {
-    subte: {
+  const projectData = [
+    {
       title: 'Subte de Buenos Aires',
-      category: 'Transporte',
       images: [
         {
-          src: 'assets/img/proyectos/SUBTE.jpeg',
+          src: 'img/proyectos/SUBTE.jpeg',
           alt: 'Interior de una estación del Subte de Buenos Aires'
         },
         {
-          src: 'assets/img/proyectos/SUBTE1.jpeg',
+          src: 'img/proyectos/SUBTE1.jpeg',
           alt: 'Otra vista interior del Subte de Buenos Aires'
         }
       ]
     },
-    dot: {
-      title: 'DOT Baires Shopping',
-      category: 'Centro comercial',
-      images: [
-        {
-          src: 'assets/img/proyectos/DOT.jpeg',
-          alt: 'Interior de DOT Baires Shopping'
-        },
-        {
-          src: 'assets/img/proyectos/DOT2.jpeg',
-          alt: 'Atrio y escaleras de DOT Baires Shopping'
-        },
-        {
-          src: 'assets/img/proyectos/DOT3.jpeg',
-          alt: 'Espacios interiores de DOT Baires Shopping'
-        },
-        {
-          src: 'assets/img/proyectos/DOT4.jpeg',
-          alt: 'Otra vista interior de DOT Baires Shopping'
-        }
-      ]
-    },
-    ros: {
+    {
       title: 'Aeropuerto Internacional de Rosario',
-      category: 'Aeropuerto',
       images: [
         {
-          src: 'assets/img/proyectos/ROS.jpeg',
+          src: 'img/proyectos/ROS.jpeg',
           alt: 'Interior del Aeropuerto Internacional de Rosario'
         },
         {
-          src: 'assets/img/proyectos/ROS1.jpeg',
+          src: 'img/proyectos/ROS1.jpeg',
           alt: 'Otra vista del Aeropuerto Internacional de Rosario'
         }
       ]
+    },
+    {
+      title: 'Museo de la Pasión Boquense',
+      images: []
+    },
+    {
+      title: 'Gobierno de la Ciudad de Buenos Aires',
+      images: []
+    },
+    {
+      title: 'DOT Baires Shopping',
+      images: [
+        {
+          src: 'img/proyectos/DOT.jpeg',
+          alt: 'Interior de DOT Baires Shopping'
+        },
+        {
+          src: 'img/proyectos/DOT2.jpeg',
+          alt: 'Atrio y escaleras de DOT Baires Shopping'
+        },
+        {
+          src: 'img/proyectos/DOT3.jpeg',
+          alt: 'Espacios interiores de DOT Baires Shopping'
+        },
+        {
+          src: 'img/proyectos/DOT4.jpeg',
+          alt: 'Otra vista interior de DOT Baires Shopping'
+        }
+      ]
     }
-  };
+  ];
 
-  const lightbox = document.getElementById('project-lightbox');
-  const viewer = document.getElementById('lightbox-viewer');
-  const image = document.getElementById('lightbox-image');
-  const title = document.getElementById('lightbox-title');
-  const category = document.getElementById('lightbox-category');
-  const counter = document.getElementById('lightbox-counter');
-  const progress = document.getElementById('lightbox-progress');
-  const closeButton = lightbox?.querySelector('.lightbox-close');
-  const previousButton = lightbox?.querySelector('.lightbox-prev');
-  const nextButton = lightbox?.querySelector('.lightbox-next');
-  const panel = lightbox?.querySelector('.lightbox-panel');
+  const galleryStyles = document.createElement('style');
 
-  let activeProject = null;
-  let activeIndex = 0;
-  let lastTrigger = null;
-  let pointerStartX = 0;
-  let pointerStartY = 0;
-  let pointerActive = false;
-  let pointerId = null;
+  galleryStyles.textContent = `
+    .project {
+      display: flex;
+      flex-direction: column;
+    }
 
-  const preloadImage = src => {
-    if (!src) return;
+    .project .project-main-image {
+      display: block;
+      width: 100%;
+      height: calc(100% - 78px);
+      min-height: 0;
+      flex: 1;
+      object-fit: cover;
+      transition: opacity .2s;
+    }
 
-    const preload = new Image();
-    preload.src = src;
-  };
+    .project .project-thumbnails {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 38px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 4px 8px;
+      background: rgba(21, 22, 23, .82);
+      z-index: 2;
+    }
 
-  const updateProgress = () => {
-    if (!progress || !activeProject) return;
+    .project .project-thumbnail {
+      width: 48px;
+      height: 30px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #333;
+      cursor: pointer;
+      opacity: .75;
+      transition: opacity .2s, border-color .2s;
+    }
 
-    progress.replaceChildren();
+    .project .project-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: none;
+    }
 
-    activeProject.images.forEach((item, index) => {
-      const marker = document.createElement('span');
+    .project .project-thumbnail:hover,
+    .project .project-thumbnail.active {
+      opacity: 1;
+      border-color: var(--red);
+    }
 
-      if (index === activeIndex) {
-        marker.classList.add('active');
+    .project figcaption {
+      z-index: 3;
+    }
+
+    .project.project-empty {
+      display: block;
+    }
+
+    .project.project-empty figcaption {
+      bottom: 0;
+    }
+
+    @media (max-width: 900px) {
+      .project .project-thumbnail {
+        width: 42px;
+        height: 27px;
       }
 
-      progress.appendChild(marker);
-    });
-  };
-
-  const showImage = index => {
-    if (!activeProject || !image) return;
-
-    const total = activeProject.images.length;
-
-    if (!total) return;
-
-    activeIndex = (index + total) % total;
-
-    const current = activeProject.images[activeIndex];
-
-    image.src = current.src;
-    image.alt = current.alt;
-    image.draggable = false;
-
-    if (counter) {
-      counter.textContent =
-        `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      .project .project-thumbnails {
+        gap: 5px;
+      }
     }
 
-    if (total > 1) {
-      const next = activeProject.images[(activeIndex + 1) % total];
-      const previous = activeProject.images[
-        (activeIndex - 1 + total) % total
-      ];
+    @media (max-width: 480px) {
+      .project .project-thumbnail {
+        width: 36px;
+        height: 24px;
+      }
 
-      preloadImage(next.src);
-      preloadImage(previous.src);
+      .project .project-thumbnails {
+        gap: 4px;
+        padding: 4px;
+      }
+    }
+  `;
+
+  document.head.appendChild(galleryStyles);
+
+  const projectCards = document.querySelectorAll('.projects-grid .project');
+
+  projectCards.forEach((card, index) => {
+    const project = projectData[index];
+
+    if (!project) return;
+
+    const caption = card.querySelector('figcaption');
+    const mainImage = card.querySelector('img');
+
+    if (caption) {
+      caption.textContent = project.title;
     }
 
-    updateProgress();
-
-    const multiple = total > 1;
-
-    if (previousButton) previousButton.hidden = !multiple;
-    if (nextButton) nextButton.hidden = !multiple;
-  };
-
-  const openLightbox = (projectKey, trigger) => {
-    const project = projectData[projectKey];
-
-    if (!project || !lightbox || !image) return;
-
-    activeProject = project;
-    activeIndex = 0;
-    lastTrigger = trigger || document.activeElement;
-
-    if (title) title.textContent = project.title;
-    if (category) category.textContent = project.category;
-
-    lightbox.hidden = false;
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lightbox-open');
-
-    showImage(0);
-
-    closeButton?.focus();
-  };
-
-  const closeLightbox = () => {
-    if (!lightbox || lightbox.hidden) return;
-
-    lightbox.hidden = true;
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lightbox-open');
-
-    if (image) {
-      image.removeAttribute('src');
-      image.alt = '';
-    }
-
-    activeProject = null;
-    activeIndex = 0;
-    pointerActive = false;
-    pointerId = null;
-
-    viewer?.classList.remove('is-dragging');
-
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
-    }
-
-    lastTrigger = null;
-  };
-
-  const showPrevious = () => {
-    if (activeProject) {
-      showImage(activeIndex - 1);
-    }
-  };
-
-  const showNext = () => {
-    if (activeProject) {
-      showImage(activeIndex + 1);
-    }
-  };
-
-  document.querySelectorAll('.project-card[data-project]').forEach(card => {
-    const projectKey = card.dataset.project;
-
-    if (!projectData[projectKey]) {
-      card.removeAttribute('role');
-      card.removeAttribute('tabindex');
+    if (!project.images.length) {
+      mainImage?.remove();
+      card.classList.add('project-empty');
       return;
     }
 
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
+    if (!mainImage) return;
 
-    card.addEventListener('click', event => {
-      if (event.target.closest('a, button, input, select, textarea')) {
-        return;
-      }
+    mainImage.removeAttribute('onerror');
+    mainImage.removeAttribute('srcset');
+    mainImage.classList.add('project-main-image');
 
-      openLightbox(projectKey, card);
-    });
+    const thumbnails = document.createElement('div');
+    thumbnails.className = 'project-thumbnails';
+    thumbnails.setAttribute('aria-label', `Imágenes de ${project.title}`);
 
-    card.addEventListener('keydown', event => {
-      if (event.target !== card) return;
+    const changeImage = (imageData, button) => {
+      mainImage.src = imageData.src;
+      mainImage.alt = imageData.alt;
 
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openLightbox(projectKey, card);
-      }
-    });
-  });
+      thumbnails.querySelectorAll('.project-thumbnail').forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
 
-  if (lightbox) {
-    closeButton?.addEventListener('click', closeLightbox);
-    previousButton?.addEventListener('click', showPrevious);
-    nextButton?.addEventListener('click', showNext);
-
-    lightbox.addEventListener('click', event => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    panel?.addEventListener('click', event => {
-      event.stopPropagation();
-    });
-
-    document.addEventListener('keydown', event => {
-      if (lightbox.hidden) return;
-
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeLightbox();
-        return;
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        showPrevious();
-        return;
-      }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        showNext();
-        return;
-      }
-
-      if (event.key === 'Tab') {
-        const focusable = [
-          closeButton,
-          previousButton,
-          nextButton
-        ].filter(element =>
-          element &&
-          !element.hidden &&
-          !element.disabled &&
-          element.getAttribute('aria-hidden') !== 'true'
-        );
-
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (
-          event.shiftKey &&
-          document.activeElement === first
-        ) {
-          event.preventDefault();
-          last.focus();
-        } else if (
-          !event.shiftKey &&
-          document.activeElement === last
-        ) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    });
-  }
-
-  if (viewer) {
-    viewer.addEventListener('pointerdown', event => {
-      if (
-        !activeProject ||
-        activeProject.images.length < 2 ||
-        event.target.closest('button')
-      ) {
-        return;
-      }
-
-      pointerActive = true;
-      pointerId = event.pointerId;
-      pointerStartX = event.clientX;
-      pointerStartY = event.clientY;
-
-      viewer.classList.add('is-dragging');
-
-      if (viewer.setPointerCapture) {
-        viewer.setPointerCapture(event.pointerId);
-      }
-    });
-
-    viewer.addEventListener('pointerup', event => {
-      if (!pointerActive || event.pointerId !== pointerId) return;
-
-      const deltaX = event.clientX - pointerStartX;
-      const deltaY = event.clientY - pointerStartY;
-
-      pointerActive = false;
-      pointerId = null;
-
-      viewer.classList.remove('is-dragging');
-
-      if (
-        Math.abs(deltaX) > 45 &&
-        Math.abs(deltaX) > Math.abs(deltaY)
-      ) {
-        if (deltaX < 0) {
-          showNext();
-        } else {
-          showPrevious();
-        }
-      }
-    });
-
-    const cancelPointer = () => {
-      pointerActive = false;
-      pointerId = null;
-      viewer.classList.remove('is-dragging');
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
     };
 
-    viewer.addEventListener('pointercancel', cancelPointer);
-    viewer.addEventListener('lostpointercapture', cancelPointer);
-  }
+    project.images.forEach((imageData, imageIndex) => {
+      const button = document.createElement('button');
+      const thumbnail = document.createElement('img');
+
+      button.type = 'button';
+      button.className = 'project-thumbnail';
+      button.setAttribute('aria-label', `Ver imagen ${imageIndex + 1} de ${project.title}`);
+      button.setAttribute('aria-pressed', String(imageIndex === 0));
+
+      if (imageIndex === 0) {
+        button.classList.add('active');
+      }
+
+      thumbnail.src = imageData.src;
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.draggable = false;
+
+      button.appendChild(thumbnail);
+
+      button.addEventListener('mouseenter', () => {
+        changeImage(imageData, button);
+      });
+
+      button.addEventListener('focus', () => {
+        changeImage(imageData, button);
+      });
+
+      button.addEventListener('click', () => {
+        changeImage(imageData, button);
+      });
+
+      thumbnails.appendChild(button);
+    });
+
+    const firstImage = project.images[0];
+
+    mainImage.src = firstImage.src;
+    mainImage.alt = firstImage.alt;
+    mainImage.loading = 'lazy';
+    mainImage.draggable = false;
+
+    card.insertBefore(thumbnails, caption);
+  });
 
   const form = document.getElementById('contact-form');
 
