@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17191B">
-  <title>Ebenezer Pulidos | Pulido, restauración y mantenimiento de pisos en AMBA</title>
   <meta name="description" content="Servicios profesionales de pulido, restauración y mantenimiento de pisos para instituciones, empresas y particulares en AMBA.">
   <meta name="robots" content="index, follow">
+  <title>Ebenezer Pulidos | Pulido, restauración y mantenimiento de pisos en AMBA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@
         Solicitar presupuesto
       </a>
 
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation" type="button">
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">
         <span></span>
         <span></span>
         <span></span>
@@ -245,7 +245,7 @@
             </div>
             <span class="project-status">Galería en preparación</span>
           </div>
-          <div class="project-empty-mark">BA</div>
+          <div class="project-empty-mark" aria-hidden="true">BA</div>
         </article>
 
         <article class="project-card project-placeholder">
@@ -258,7 +258,7 @@
             </div>
             <span class="project-status">Galería en preparación</span>
           </div>
-          <div class="project-empty-mark">BOCA</div>
+          <div class="project-empty-mark" aria-hidden="true">BOCA</div>
         </article>
       </div>
     </section>
@@ -288,7 +288,7 @@
         </div>
 
         <div class="lightbox-footer">
-          <span class="lightbox-counter" id="lightbox-counter"></span>
+          <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
           <div class="lightbox-progress" id="lightbox-progress" aria-hidden="true"></div>
         </div>
       </div>
@@ -337,13 +337,13 @@
           <label for="f-service">Servicio</label>
           <select id="f-service" name="service" required>
             <option value="">Seleccioná un servicio</option>
-            <option>Pulido de mármol</option>
-            <option>Pulido de granito</option>
-            <option>Hormigón pulido</option>
-            <option>Restauración</option>
-            <option>Cristalizado</option>
-            <option>Mantenimiento</option>
-            <option>Otro / no estoy seguro</option>
+            <option value="Pulido de mármol">Pulido de mármol</option>
+            <option value="Pulido de granito">Pulido de granito</option>
+            <option value="Hormigón pulido">Hormigón pulido</option>
+            <option value="Restauración">Restauración</option>
+            <option value="Cristalizado">Cristalizado</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+            <option value="Otro / no estoy seguro">Otro / no estoy seguro</option>
           </select>
         </div>
 
@@ -351,10 +351,10 @@
           <label for="f-type">Tipo de espacio</label>
           <select id="f-type" name="type" required>
             <option value="">Seleccioná una opción</option>
-            <option>Institución / organismo público</option>
-            <option>Empresa / comercio</option>
-            <option>Industria / depósito</option>
-            <option>Casa / particular</option>
+            <option value="Institución / organismo público">Institución / organismo público</option>
+            <option value="Empresa / comercio">Empresa / comercio</option>
+            <option value="Industria / depósito">Industria / depósito</option>
+            <option value="Casa / particular">Casa / particular</option>
           </select>
         </div>
 
@@ -388,7 +388,7 @@
         <div class="clients-track">
           <ul class="clients-list">
             <li><img src="assets/img/clientes/SUBTE.png" alt="Subte de Buenos Aires" loading="lazy"></li>
-            <li><img src="assets/img/clientes/ROS.jpg" class="logo-rosario" alt="ROS Aeropuerto Internacional Rosario Islas Malvinas" loading="lazy"></li>
+            <li><img src="assets/img/clientes/ROS.jpg" class="logo-rosario" alt="Aeropuerto Internacional de Rosario Islas Malvinas" loading="lazy"></li>
             <li><img src="assets/img/clientes/BOCA.png" alt="Museo de la Pasión Boquense" loading="lazy"></li>
             <li><img src="assets/img/clientes/BA.png" alt="Gobierno de la Ciudad de Buenos Aires" loading="lazy"></li>
             <li><img src="assets/img/clientes/DOTBAIRES.png" alt="DOT Baires Shopping" loading="lazy"></li>
