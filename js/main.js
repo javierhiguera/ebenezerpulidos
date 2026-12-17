@@ -96,11 +96,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const links = [
-    ...document.querySelectorAll('.navigation a[href^="#"]:not(.nav-cta-mobile)')
+    ...document.querySelectorAll(
+      '.navigation a[href^="#"]:not(.nav-cta-mobile)'
+    )
   ];
 
   const sections = links
-    .map(link => document.querySelector(link.getAttribute('href')))
+    .map(link => {
+      const selector = link.getAttribute('href');
+
+      try {
+        return document.querySelector(selector);
+      } catch {
+        return null;
+      }
+    })
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && sections.length) {
@@ -200,6 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeButton = lightbox?.querySelector('.lightbox-close');
   const previousButton = lightbox?.querySelector('.lightbox-prev');
   const nextButton = lightbox?.querySelector('.lightbox-next');
+  const panel = lightbox?.querySelector('.lightbox-panel');
 
   let activeProject = null;
   let activeIndex = 0;
@@ -207,9 +218,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerStartX = 0;
   let pointerStartY = 0;
   let pointerActive = false;
-  let pointerMoved = false;
+  let pointerId = null;
 
   const preloadImage = src => {
+    if (!src) return;
+
     const preload = new Image();
     preload.src = src;
   };
@@ -235,6 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const total = activeProject.images.length;
 
+    if (!total) return;
+
     activeIndex = (index + total) % total;
 
     const current = activeProject.images[activeIndex];
@@ -250,7 +265,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (total > 1) {
       const next = activeProject.images[(activeIndex + 1) % total];
-      const previous = activeProject.images[(activeIndex - 1 + total) % total];
+      const previous = activeProject.images[
+        (activeIndex - 1 + total) % total
+      ];
 
       preloadImage(next.src);
       preloadImage(previous.src);
@@ -282,9 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     showImage(0);
 
-    if (closeButton) {
-      closeButton.focus();
-    }
+    closeButton?.focus();
   };
 
   const closeLightbox = () => {
@@ -302,11 +317,9 @@ document.addEventListener('DOMContentLoaded', () => {
     activeProject = null;
     activeIndex = 0;
     pointerActive = false;
-    pointerMoved = false;
+    pointerId = null;
 
-    if (viewer) {
-      viewer.classList.remove('is-dragging');
-    }
+    viewer?.classList.remove('is-dragging');
 
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
@@ -327,16 +340,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  document.querySelectorAll('[data-project]').forEach(button => {
-    const projectKey = button.dataset.project;
+  document.querySelectorAll('.project-card[data-project]').forEach(card => {
+    const projectKey = card.dataset.project;
 
     if (!projectData[projectKey]) {
-      button.disabled = true;
+      card.removeAttribute('role');
+      card.removeAttribute('tabindex');
       return;
     }
 
-    button.addEventListener('click', () => {
-      openLightbox(projectKey, button);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    card.addEventListener('click', event => {
+      if (event.target.closest('a, button, input, select, textarea')) {
+        return;
+      }
+
+      openLightbox(projectKey, card);
+    });
+
+    card.addEventListener('keydown', event => {
+      if (event.target !== card) return;
+
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(projectKey, card);
+      }
     });
   });
 
@@ -349,6 +379,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.target === lightbox) {
         closeLightbox();
       }
+    });
+
+    panel?.addEventListener('click', event => {
+      event.stopPropagation();
     });
 
     document.addEventListener('keydown', event => {
@@ -377,17 +411,28 @@ document.addEventListener('DOMContentLoaded', () => {
           closeButton,
           previousButton,
           nextButton
-        ].filter(element => element && !element.hidden && !element.disabled);
+        ].filter(element =>
+          element &&
+          !element.hidden &&
+          !element.disabled &&
+          element.getAttribute('aria-hidden') !== 'true'
+        );
 
         if (!focusable.length) return;
 
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
 
-        if (event.shiftKey && document.activeElement === first) {
+        if (
+          event.shiftKey &&
+          document.activeElement === first
+        ) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
           event.preventDefault();
           first.focus();
         }
@@ -406,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       pointerActive = true;
-      pointerMoved = false;
+      pointerId = event.pointerId;
       pointerStartX = event.clientX;
       pointerStartY = event.clientY;
 
@@ -417,27 +462,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    viewer.addEventListener('pointermove', event => {
-      if (!pointerActive) return;
-
-      const deltaX = event.clientX - pointerStartX;
-      const deltaY = event.clientY - pointerStartY;
-
-      if (
-        Math.abs(deltaX) > 10 &&
-        Math.abs(deltaX) > Math.abs(deltaY)
-      ) {
-        pointerMoved = true;
-      }
-    });
-
-    const finishPointer = event => {
-      if (!pointerActive) return;
+    viewer.addEventListener('pointerup', event => {
+      if (!pointerActive || event.pointerId !== pointerId) return;
 
       const deltaX = event.clientX - pointerStartX;
       const deltaY = event.clientY - pointerStartY;
 
       pointerActive = false;
+      pointerId = null;
+
       viewer.classList.remove('is-dragging');
 
       if (
@@ -450,23 +483,16 @@ document.addEventListener('DOMContentLoaded', () => {
           showPrevious();
         }
       }
+    });
 
-      pointerMoved = false;
+    const cancelPointer = () => {
+      pointerActive = false;
+      pointerId = null;
+      viewer.classList.remove('is-dragging');
     };
 
-    viewer.addEventListener('pointerup', finishPointer);
-
-    viewer.addEventListener('pointercancel', () => {
-      pointerActive = false;
-      pointerMoved = false;
-      viewer.classList.remove('is-dragging');
-    });
-
-    viewer.addEventListener('lostpointercapture', () => {
-      pointerActive = false;
-      pointerMoved = false;
-      viewer.classList.remove('is-dragging');
-    });
+    viewer.addEventListener('pointercancel', cancelPointer);
+    viewer.addEventListener('lostpointercapture', cancelPointer);
   }
 
   const form = document.getElementById('contact-form');
