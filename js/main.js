@@ -1,3 +1,4 @@
+
 'use strict';
 
 const CONFIG = {
@@ -152,11 +153,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Subte de Buenos Aires',
       images: [
         {
-          src: 'img/proyectos/SUBTE.jpeg',
+          src: 'assets/img/proyectos/SUBTE.jpeg',
           alt: 'Interior de una estación del Subte de Buenos Aires'
         },
         {
-          src: 'img/proyectos/SUBTE1.jpeg',
+          src: 'assets/img/proyectos/SUBTE1.jpeg',
           alt: 'Otra vista interior del Subte de Buenos Aires'
         }
       ]
@@ -165,11 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'ROS · Aeropuerto Internacional de Rosario',
       images: [
         {
-          src: 'img/proyectos/ROS.jpeg',
+          src: 'assets/img/proyectos/ROS.jpeg',
           alt: 'Interior del Aeropuerto Internacional de Rosario'
         },
         {
-          src: 'img/proyectos/ROS1.jpeg',
+          src: 'assets/img/proyectos/ROS1.jpeg',
           alt: 'Otra vista del Aeropuerto Internacional de Rosario'
         }
       ]
@@ -186,19 +187,19 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'DOT Baires Shopping',
       images: [
         {
-          src: 'img/proyectos/DOT.jpeg',
+          src: 'assets/img/proyectos/DOT.jpeg',
           alt: 'Interior de DOT Baires Shopping'
         },
         {
-          src: 'img/proyectos/DOT2.jpeg',
+          src: 'assets/img/proyectos/DOT2.jpeg',
           alt: 'Atrio y escaleras de DOT Baires Shopping'
         },
         {
-          src: 'img/proyectos/DOT3.jpeg',
+          src: 'assets/img/proyectos/DOT3.jpeg',
           alt: 'Espacios interiores de DOT Baires Shopping'
         },
         {
-          src: 'img/proyectos/DOT4.jpeg',
+          src: 'assets/img/proyectos/DOT4.jpeg',
           alt: 'Otra vista interior de DOT Baires Shopping'
         }
       ]
@@ -520,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       mainImage.addEventListener('error', () => {
         mainImage.remove();
+
         const fallback = document.createElement('p');
         fallback.className = 'project-modal-empty';
         fallback.textContent = 'No se pudo cargar esta imagen. Verificá que el archivo exista en la ruta indicada.';
