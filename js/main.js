@@ -1,4 +1,3 @@
-
 'use strict';
 
 const CONFIG = {
@@ -163,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      title: 'Aeropuerto Internacional de Rosario',
+      title: 'ROS · Aeropuerto Internacional de Rosario',
       images: [
         {
           src: 'img/proyectos/ROS.jpeg',
@@ -209,101 +208,370 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryStyles = document.createElement('style');
 
   galleryStyles.textContent = `
-    .project {
-      display: flex;
-      flex-direction: column;
+    .projects-grid .project {
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .projects-grid .project:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .projects-grid .project:hover {
+      box-shadow: 0 14px 28px rgba(0, 0, 0, .3);
     }
 
     .project .project-main-image {
       display: block;
       width: 100%;
-      height: calc(100% - 78px);
-      min-height: 0;
-      flex: 1;
-      object-fit: cover;
-      transition: opacity .2s;
-    }
-
-    .project .project-thumbnails {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 38px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 4px 8px;
-      background: rgba(21, 22, 23, .82);
-      z-index: 2;
-    }
-
-    .project .project-thumbnail {
-      width: 48px;
-      height: 30px;
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 3px;
-      overflow: hidden;
-      background: #333;
-      cursor: pointer;
-      opacity: .75;
-      transition: opacity .2s, border-color .2s;
-    }
-
-    .project .project-thumbnail img {
-      width: 100%;
       height: 100%;
+      min-height: 0;
       object-fit: cover;
-      transform: none;
+      transition: transform .5s;
     }
 
-    .project .project-thumbnail:hover,
-    .project .project-thumbnail.active {
-      opacity: 1;
-      border-color: var(--red);
-    }
-
-    .project figcaption {
-      z-index: 3;
+    .project .project-image-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: rgba(21, 22, 23, .82);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .project.project-empty {
       display: block;
     }
 
-    .project.project-empty figcaption {
-      bottom: 0;
+    .project.project-empty::before {
+      content: 'Consultar proyecto';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      color: #fff;
+      background: rgba(21, 22, 23, .65);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    @media (max-width: 900px) {
-      .project .project-thumbnail {
-        width: 42px;
-        height: 27px;
-      }
-
-      .project .project-thumbnails {
-        gap: 5px;
-      }
+    .project figcaption {
+      z-index: 3;
     }
 
-    @media (max-width: 480px) {
-      .project .project-thumbnail {
-        width: 36px;
-        height: 24px;
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, .82);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s, visibility .2s;
+    }
+
+    .project-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .project-modal-dialog {
+      position: relative;
+      width: min(100%, 1000px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #f4f4f4;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+      transform: translateY(12px);
+      transition: transform .2s;
+    }
+
+    .project-modal.is-open .project-modal-dialog {
+      transform: translateY(0);
+    }
+
+    .project-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .project-modal-title {
+      color: var(--black);
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 800;
+    }
+
+    .project-modal-close {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: #e5e5e5;
+      color: #222;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .project-modal-close:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .project-modal-image-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      max-height: 65vh;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .project-modal-image {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    .project-modal-empty {
+      padding: 60px 24px;
+      color: #444;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .project-modal-thumbnails {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: #e8e8e8;
+    }
+
+    .project-modal-thumbnail {
+      width: 76px;
+      height: 54px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #333;
+      cursor: pointer;
+    }
+
+    .project-modal-thumbnail.active {
+      border-color: var(--red);
+    }
+
+    .project-modal-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 24px;
+    }
+
+    .project-modal-footer p {
+      color: #444;
+      font-size: 14px;
+    }
+
+    .project-modal-footer .btn {
+      flex: none;
+    }
+
+    body.project-modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
+      .project-modal {
+        padding: 12px;
       }
 
-      .project .project-thumbnails {
-        gap: 4px;
-        padding: 4px;
+      .project-modal-header {
+        padding: 16px;
+      }
+
+      .project-modal-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 16px;
+      }
+
+      .project-modal-footer .btn {
+        width: 100%;
+      }
+
+      .project-modal-thumbnail {
+        width: 62px;
+        height: 46px;
       }
     }
   `;
 
   document.head.appendChild(galleryStyles);
 
+  const modal = document.createElement('div');
+
+  modal.className = 'project-modal';
+  modal.setAttribute('aria-hidden', 'true');
+
+  modal.innerHTML = `
+    <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="project-modal-header">
+        <h2 class="project-modal-title" id="project-modal-title"></h2>
+        <button class="project-modal-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div class="project-modal-content"></div>
+      <div class="project-modal-footer">
+        <p>Consultá por este proyecto y nuestros servicios.</p>
+        <button class="btn btn-red project-modal-contact" type="button">
+          Solicitar información
+          <svg class="ico"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const modalTitle = modal.querySelector('.project-modal-title');
+  const modalContent = modal.querySelector('.project-modal-content');
+  const closeButton = modal.querySelector('.project-modal-close');
+  const contactButton = modal.querySelector('.project-modal-contact');
   const projectCards = document.querySelectorAll('.projects-grid .project');
+
+  let activeProject = null;
+  let previousFocus = null;
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('project-modal-open');
+
+    if (previousFocus) {
+      previousFocus.focus();
+    }
+  };
+
+  const showProjectImage = (project, imageIndex, thumbnails) => {
+    const image = project.images[imageIndex];
+
+    if (!image) return;
+
+    const mainImage = modalContent.querySelector('.project-modal-image');
+
+    if (!mainImage) return;
+
+    mainImage.src = image.src;
+    mainImage.alt = image.alt;
+
+    thumbnails.querySelectorAll('button').forEach((button, index) => {
+      const active = index === imageIndex;
+
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  const openProject = (project, card) => {
+    activeProject = project;
+    previousFocus = card;
+
+    modalTitle.textContent = project.title;
+    modalContent.replaceChildren();
+
+    if (project.images.length) {
+      const imageWrap = document.createElement('div');
+      imageWrap.className = 'project-modal-image-wrap';
+
+      const mainImage = document.createElement('img');
+      mainImage.className = 'project-modal-image';
+      mainImage.src = project.images[0].src;
+      mainImage.alt = project.images[0].alt;
+
+      mainImage.addEventListener('error', () => {
+        mainImage.remove();
+        const fallback = document.createElement('p');
+        fallback.className = 'project-modal-empty';
+        fallback.textContent = 'No se pudo cargar esta imagen. Verificá que el archivo exista en la ruta indicada.';
+        imageWrap.appendChild(fallback);
+      }, { once: true });
+
+      imageWrap.appendChild(mainImage);
+      modalContent.appendChild(imageWrap);
+
+      const thumbnails = document.createElement('div');
+      thumbnails.className = 'project-modal-thumbnails';
+      thumbnails.setAttribute('aria-label', 'Imágenes del proyecto');
+
+      project.images.forEach((image, index) => {
+        const button = document.createElement('button');
+        const thumbnail = document.createElement('img');
+
+        button.type = 'button';
+        button.className = 'project-modal-thumbnail';
+        button.setAttribute('aria-label', `Ver imagen ${index + 1}`);
+        button.setAttribute('aria-pressed', String(index === 0));
+
+        if (index === 0) {
+          button.classList.add('active');
+        }
+
+        thumbnail.src = image.src;
+        thumbnail.alt = '';
+        thumbnail.loading = 'lazy';
+
+        button.appendChild(thumbnail);
+
+        button.addEventListener('click', () => {
+          showProjectImage(project, index, thumbnails);
+        });
+
+        thumbnails.appendChild(button);
+      });
+
+      modalContent.appendChild(thumbnails);
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'project-modal-empty';
+      empty.textContent = 'No hay fotografías cargadas para este proyecto. Podés solicitar información mediante el formulario de contacto.';
+      modalContent.appendChild(empty);
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('project-modal-open');
+    closeButton.focus();
+  };
 
   projectCards.forEach((card, index) => {
     const project = projectData[index];
@@ -311,84 +579,87 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!project) return;
 
     const caption = card.querySelector('figcaption');
-    const mainImage = card.querySelector('img');
+    const existingImage = card.querySelector('img');
 
     if (caption) {
       caption.textContent = project.title;
     }
 
-    if (!project.images.length) {
-      mainImage?.remove();
-      card.classList.add('project-empty');
-      return;
-    }
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Consultar proyecto: ${project.title}`);
 
-    if (!mainImage) return;
+    if (project.images.length) {
+      let mainImage = existingImage;
 
-    mainImage.removeAttribute('onerror');
-    mainImage.removeAttribute('srcset');
-    mainImage.classList.add('project-main-image');
-
-    const thumbnails = document.createElement('div');
-    thumbnails.className = 'project-thumbnails';
-    thumbnails.setAttribute('aria-label', `Imágenes de ${project.title}`);
-
-    const changeImage = (imageData, button) => {
-      mainImage.src = imageData.src;
-      mainImage.alt = imageData.alt;
-
-      thumbnails.querySelectorAll('.project-thumbnail').forEach(item => {
-        item.classList.remove('active');
-        item.setAttribute('aria-pressed', 'false');
-      });
-
-      button.classList.add('active');
-      button.setAttribute('aria-pressed', 'true');
-    };
-
-    project.images.forEach((imageData, imageIndex) => {
-      const button = document.createElement('button');
-      const thumbnail = document.createElement('img');
-
-      button.type = 'button';
-      button.className = 'project-thumbnail';
-      button.setAttribute('aria-label', `Ver imagen ${imageIndex + 1} de ${project.title}`);
-      button.setAttribute('aria-pressed', String(imageIndex === 0));
-
-      if (imageIndex === 0) {
-        button.classList.add('active');
+      if (!mainImage) {
+        mainImage = document.createElement('img');
+        card.insertBefore(mainImage, caption);
       }
 
-      thumbnail.src = imageData.src;
-      thumbnail.alt = '';
-      thumbnail.loading = 'lazy';
-      thumbnail.draggable = false;
+      mainImage.className = 'project-main-image';
+      mainImage.src = project.images[0].src;
+      mainImage.alt = project.images[0].alt;
+      mainImage.loading = 'lazy';
 
-      button.appendChild(thumbnail);
+      mainImage.addEventListener('error', () => {
+        mainImage.hidden = true;
+      }, { once: true });
 
-      button.addEventListener('mouseenter', () => {
-        changeImage(imageData, button);
-      });
+      const count = document.createElement('span');
+      count.className = 'project-image-count';
+      count.textContent = `${project.images.length} imágenes`;
+      card.appendChild(count);
+    } else {
+      existingImage?.remove();
+      card.classList.add('project-empty');
+    }
 
-      button.addEventListener('focus', () => {
-        changeImage(imageData, button);
-      });
-
-      button.addEventListener('click', () => {
-        changeImage(imageData, button);
-      });
-
-      thumbnails.appendChild(button);
+    card.addEventListener('click', () => {
+      openProject(project, card);
     });
 
-    const firstImage = project.images[0];
+    card.addEventListener('keydown', event => {
+      if (event.target !== card) return;
 
-    mainImage.src = firstImage.src;
-    mainImage.alt = firstImage.alt;
-    mainImage.loading = 'lazy';
-    mainImage.draggable = false;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openProject(project, card);
+      }
+    });
+  });
 
-    card.insertBefore(thumbnails, caption);
+  closeButton.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  contactButton.addEventListener('click', () => {
+    if (!activeProject) return;
+
+    const messageField = document.getElementById('f-message');
+
+    if (messageField) {
+      messageField.value = `Quiero consultar por el proyecto: ${activeProject.title}.`;
+    }
+
+    closeModal();
+
+    document.getElementById('contacto')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+    messageField?.focus({ preventScroll: true });
   });
 
   const form = document.getElementById('contact-form');
