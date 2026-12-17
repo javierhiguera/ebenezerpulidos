@@ -528,72 +528,60 @@ img {
   overflow: hidden;
 }
 
-.clients-list {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-}
-
-.clients-list li {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 160px;
-  height: 58px;
+.clients-track {
   display: flex;
   align-items: center;
-  justify-content: center;
-  animation: clients-item-scroll 25s linear infinite;
+  width: max-content;
+  height: 100%;
+  animation: clients-track-scroll 32s linear infinite;
   will-change: transform;
 }
 
-.clients-list li:nth-child(1) {
-  animation-delay: 0s;
+.clients-list {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: clamp(24px, 3vw, 48px);
+  width: auto;
+  height: 100%;
+  padding: 0 clamp(12px, 1.5vw, 24px);
 }
 
-.clients-list li:nth-child(2) {
-  animation-delay: -5s;
-}
-
-.clients-list li:nth-child(3) {
-  animation-delay: -10s;
-}
-
-.clients-list li:nth-child(4) {
-  animation-delay: -15s;
-}
-
-.clients-list li:nth-child(5) {
-  animation-delay: -20s;
+.clients-list li {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 140px;
+  width: 140px;
+  height: 58px;
 }
 
 .clients-list img {
   display: block;
   width: auto;
   height: 44px;
-  max-width: 160px;
+  max-width: 140px;
   object-fit: contain;
   filter: none;
 }
 
 .clients-list img.logo-rosario {
-  max-width: 170px;
+  max-width: 150px;
   height: 54px;
   object-fit: contain;
 }
 
-.clients-marquee:hover .clients-list li {
+.clients-marquee:hover .clients-track {
   animation-play-state: paused;
 }
 
-@keyframes clients-item-scroll {
+@keyframes clients-track-scroll {
   from {
-    transform: translate(0, -50%);
+    transform: translateX(0);
   }
   to {
-    transform: translate(calc(-100vw - 200px), -50%);
+    transform: translateX(-50%);
   }
 }
 
@@ -1217,7 +1205,17 @@ img {
     overflow: hidden;
   }
 
+  .clients-track {
+    height: 48px;
+  }
+
+  .clients-list {
+    gap: 20px;
+    padding: 0 10px;
+  }
+
   .clients-list li {
+    flex-basis: 110px;
     width: 110px;
     height: 48px;
   }
@@ -1246,42 +1244,34 @@ img {
   }
 }
 
-@media (max-width: 480px) {
-  .brand-symbol {
-    height: 34px;
-  }
-
-  .brand-name {
-    font-size: 17px;
-  }
-
+@media (max-width: 600px) {
   .hero-content {
-    padding-top: 34px;
-    padding-bottom: 100vw;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .link-underline {
-    font-size: 14px;
-  }
-
-  .strip-list li,
-  .strip-list li:first-child {
-    flex-basis: 100%;
+    padding-bottom: 96vw;
   }
 
   .projects-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 210px repeat(2, 145px);
+    grid-auto-rows: 145px;
     gap: 8px;
+  }
+
+  .project figcaption {
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .project:first-child figcaption {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+
+  .project .project-image-count {
+    top: 8px;
+    right: 8px;
+    padding: 5px 7px;
+    font-size: 10px;
   }
 
   .compare {
@@ -1310,6 +1300,39 @@ img {
   }
 }
 
+@media (max-width: 380px) {
+  .brand-symbol {
+    height: 32px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .strip-list li,
+  .strip-list li:first-child {
+    flex-basis: 100%;
+  }
+
+  .projects-grid {
+    grid-template-rows: 190px repeat(2, 135px);
+    grid-auto-rows: 135px;
+  }
+
+  .clients-list {
+    gap: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1323,20 +1346,26 @@ img {
     animation-iteration-count: 1 !important;
   }
 
-  .clients-list li {
+  .clients-track {
     animation: none;
-    position: static;
     transform: none;
   }
 
-  .clients-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+  .clients-marquee {
     height: auto;
+    overflow: visible;
   }
 
-  .clients-marquee {
+  .clients-track {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .clients-list {
+    justify-content: center;
+    flex-wrap: wrap;
     height: auto;
   }
 }
