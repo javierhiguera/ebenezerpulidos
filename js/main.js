@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const showImage = index => {
-    if (!activeProject) return;
+    if (!activeProject || !image) return;
 
     const total = activeProject.images.length;
 
@@ -241,12 +241,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     image.src = current.src;
     image.alt = current.alt;
-    counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    image.draggable = false;
 
-    const next = activeProject.images[(activeIndex + 1) % total];
-    const previous = activeProject.images[(activeIndex - 1 + total) % total];
+    if (counter) {
+      counter.textContent =
+        `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
 
     if (total > 1) {
+      const next = activeProject.images[(activeIndex + 1) % total];
+      const previous = activeProject.images[(activeIndex - 1 + total) % total];
+
       preloadImage(next.src);
       preloadImage(previous.src);
     }
@@ -255,28 +260,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const multiple = total > 1;
 
-    previousButton.hidden = !multiple;
-    nextButton.hidden = !multiple;
+    if (previousButton) previousButton.hidden = !multiple;
+    if (nextButton) nextButton.hidden = !multiple;
   };
 
-  const openLightbox = projectKey => {
+  const openLightbox = (projectKey, trigger) => {
     const project = projectData[projectKey];
 
     if (!project || !lightbox || !image) return;
 
     activeProject = project;
     activeIndex = 0;
-    lastTrigger = document.activeElement;
+    lastTrigger = trigger || document.activeElement;
 
-    title.textContent = project.title;
-    category.textContent = project.category;
+    if (title) title.textContent = project.title;
+    if (category) category.textContent = project.category;
 
     lightbox.hidden = false;
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
 
     showImage(0);
-    closeButton.focus();
+
+    if (closeButton) {
+      closeButton.focus();
+    }
   };
 
   const closeLightbox = () => {
@@ -286,15 +294,25 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightbox-open');
 
-    image.removeAttribute('src');
-    image.alt = '';
+    if (image) {
+      image.removeAttribute('src');
+      image.alt = '';
+    }
 
     activeProject = null;
     activeIndex = 0;
+    pointerActive = false;
+    pointerMoved = false;
+
+    if (viewer) {
+      viewer.classList.remove('is-dragging');
+    }
 
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
+
+    lastTrigger = null;
   };
 
   const showPrevious = () => {
@@ -310,8 +328,15 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.querySelectorAll('[data-project]').forEach(button => {
+    const projectKey = button.dataset.project;
+
+    if (!projectData[projectKey]) {
+      button.disabled = true;
+      return;
+    }
+
     button.addEventListener('click', () => {
-      openLightbox(button.dataset.project);
+      openLightbox(projectKey, button);
     });
   });
 
@@ -332,16 +357,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.key === 'Escape') {
         event.preventDefault();
         closeLightbox();
+        return;
       }
 
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         showPrevious();
+        return;
       }
 
       if (event.key === 'ArrowRight') {
         event.preventDefault();
         showNext();
+        return;
       }
 
       if (event.key === 'Tab') {
@@ -349,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
           closeButton,
           previousButton,
           nextButton
-        ].filter(element => element && !element.hidden);
+        ].filter(element => element && !element.hidden && !element.disabled);
 
         if (!focusable.length) return;
 
@@ -370,9 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (viewer) {
     viewer.addEventListener('pointerdown', event => {
       if (
-        event.target.closest('.lightbox-arrow') ||
         !activeProject ||
-        activeProject.images.length < 2
+        activeProject.images.length < 2 ||
+        event.target.closest('button')
       ) {
         return;
       }
@@ -384,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       viewer.classList.add('is-dragging');
 
-      if (event.pointerType === 'mouse') {
+      if (viewer.setPointerCapture) {
         viewer.setPointerCapture(event.pointerId);
       }
     });
@@ -395,7 +423,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const deltaX = event.clientX - pointerStartX;
       const deltaY = event.clientY - pointerStartY;
 
-      if (Math.abs(deltaX) > 10 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (
+        Math.abs(deltaX) > 10 &&
+        Math.abs(deltaX) > Math.abs(deltaY)
+      ) {
         pointerMoved = true;
       }
     });
@@ -419,16 +450,21 @@ document.addEventListener('DOMContentLoaded', () => {
           showPrevious();
         }
       }
+
+      pointerMoved = false;
     };
 
     viewer.addEventListener('pointerup', finishPointer);
+
     viewer.addEventListener('pointercancel', () => {
       pointerActive = false;
+      pointerMoved = false;
       viewer.classList.remove('is-dragging');
     });
 
     viewer.addEventListener('lostpointercapture', () => {
       pointerActive = false;
+      pointerMoved = false;
       viewer.classList.remove('is-dragging');
     });
   }
