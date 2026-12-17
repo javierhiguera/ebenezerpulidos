@@ -137,6 +137,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const galleries = document.querySelectorAll('.project-gallery');
+
+  galleries.forEach(gallery => {
+    const track = gallery.querySelector('.project-track');
+
+    if (!track) return;
+
+    gallery.addEventListener('mouseenter', () => {
+      track.style.animationPlayState = 'paused';
+    });
+
+    gallery.addEventListener('mouseleave', () => {
+      track.style.animationPlayState = '';
+    });
+
+    gallery.addEventListener('focusin', () => {
+      track.style.animationPlayState = 'paused';
+    });
+
+    gallery.addEventListener('focusout', () => {
+      track.style.animationPlayState = '';
+    });
+  });
+
   const form = document.getElementById('contact-form');
 
   if (form) {
