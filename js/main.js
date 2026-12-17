@@ -137,29 +137,301 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const galleries = document.querySelectorAll('.project-gallery');
+  const projectData = {
+    subte: {
+      title: 'Subte de Buenos Aires',
+      category: 'Transporte',
+      images: [
+        {
+          src: 'assets/img/proyectos/SUBTE.jpeg',
+          alt: 'Interior de una estación del Subte de Buenos Aires'
+        },
+        {
+          src: 'assets/img/proyectos/SUBTE1.jpeg',
+          alt: 'Otra vista interior del Subte de Buenos Aires'
+        }
+      ]
+    },
+    dot: {
+      title: 'DOT Baires Shopping',
+      category: 'Centro comercial',
+      images: [
+        {
+          src: 'assets/img/proyectos/DOT.jpeg',
+          alt: 'Interior de DOT Baires Shopping'
+        },
+        {
+          src: 'assets/img/proyectos/DOT2.jpeg',
+          alt: 'Atrio y escaleras de DOT Baires Shopping'
+        },
+        {
+          src: 'assets/img/proyectos/DOT3.jpeg',
+          alt: 'Espacios interiores de DOT Baires Shopping'
+        },
+        {
+          src: 'assets/img/proyectos/DOT4.jpeg',
+          alt: 'Otra vista interior de DOT Baires Shopping'
+        }
+      ]
+    },
+    ros: {
+      title: 'Aeropuerto Internacional de Rosario',
+      category: 'Aeropuerto',
+      images: [
+        {
+          src: 'assets/img/proyectos/ROS.jpeg',
+          alt: 'Interior del Aeropuerto Internacional de Rosario'
+        },
+        {
+          src: 'assets/img/proyectos/ROS1.jpeg',
+          alt: 'Otra vista del Aeropuerto Internacional de Rosario'
+        }
+      ]
+    }
+  };
 
-  galleries.forEach(gallery => {
-    const track = gallery.querySelector('.project-track');
+  const lightbox = document.getElementById('project-lightbox');
+  const viewer = document.getElementById('lightbox-viewer');
+  const image = document.getElementById('lightbox-image');
+  const title = document.getElementById('lightbox-title');
+  const category = document.getElementById('lightbox-category');
+  const counter = document.getElementById('lightbox-counter');
+  const progress = document.getElementById('lightbox-progress');
+  const closeButton = lightbox?.querySelector('.lightbox-close');
+  const previousButton = lightbox?.querySelector('.lightbox-prev');
+  const nextButton = lightbox?.querySelector('.lightbox-next');
 
-    if (!track) return;
+  let activeProject = null;
+  let activeIndex = 0;
+  let lastTrigger = null;
+  let pointerStartX = 0;
+  let pointerStartY = 0;
+  let pointerActive = false;
+  let pointerMoved = false;
 
-    gallery.addEventListener('mouseenter', () => {
-      track.style.animationPlayState = 'paused';
+  const preloadImage = src => {
+    const preload = new Image();
+    preload.src = src;
+  };
+
+  const updateProgress = () => {
+    if (!progress || !activeProject) return;
+
+    progress.replaceChildren();
+
+    activeProject.images.forEach((item, index) => {
+      const marker = document.createElement('span');
+
+      if (index === activeIndex) {
+        marker.classList.add('active');
+      }
+
+      progress.appendChild(marker);
     });
+  };
 
-    gallery.addEventListener('mouseleave', () => {
-      track.style.animationPlayState = '';
-    });
+  const showImage = index => {
+    if (!activeProject) return;
 
-    gallery.addEventListener('focusin', () => {
-      track.style.animationPlayState = 'paused';
-    });
+    const total = activeProject.images.length;
 
-    gallery.addEventListener('focusout', () => {
-      track.style.animationPlayState = '';
+    activeIndex = (index + total) % total;
+
+    const current = activeProject.images[activeIndex];
+
+    image.src = current.src;
+    image.alt = current.alt;
+    counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+    const next = activeProject.images[(activeIndex + 1) % total];
+    const previous = activeProject.images[(activeIndex - 1 + total) % total];
+
+    if (total > 1) {
+      preloadImage(next.src);
+      preloadImage(previous.src);
+    }
+
+    updateProgress();
+
+    const multiple = total > 1;
+
+    previousButton.hidden = !multiple;
+    nextButton.hidden = !multiple;
+  };
+
+  const openLightbox = projectKey => {
+    const project = projectData[projectKey];
+
+    if (!project || !lightbox || !image) return;
+
+    activeProject = project;
+    activeIndex = 0;
+    lastTrigger = document.activeElement;
+
+    title.textContent = project.title;
+    category.textContent = project.category;
+
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+
+    showImage(0);
+    closeButton.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+
+    image.removeAttribute('src');
+    image.alt = '';
+
+    activeProject = null;
+    activeIndex = 0;
+
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  };
+
+  const showPrevious = () => {
+    if (activeProject) {
+      showImage(activeIndex - 1);
+    }
+  };
+
+  const showNext = () => {
+    if (activeProject) {
+      showImage(activeIndex + 1);
+    }
+  };
+
+  document.querySelectorAll('[data-project]').forEach(button => {
+    button.addEventListener('click', () => {
+      openLightbox(button.dataset.project);
     });
   });
+
+  if (lightbox) {
+    closeButton?.addEventListener('click', closeLightbox);
+    previousButton?.addEventListener('click', showPrevious);
+    nextButton?.addEventListener('click', showNext);
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (lightbox.hidden) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPrevious();
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showNext();
+      }
+
+      if (event.key === 'Tab') {
+        const focusable = [
+          closeButton,
+          previousButton,
+          nextButton
+        ].filter(element => element && !element.hidden);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  if (viewer) {
+    viewer.addEventListener('pointerdown', event => {
+      if (
+        event.target.closest('.lightbox-arrow') ||
+        !activeProject ||
+        activeProject.images.length < 2
+      ) {
+        return;
+      }
+
+      pointerActive = true;
+      pointerMoved = false;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+
+      viewer.classList.add('is-dragging');
+
+      if (event.pointerType === 'mouse') {
+        viewer.setPointerCapture(event.pointerId);
+      }
+    });
+
+    viewer.addEventListener('pointermove', event => {
+      if (!pointerActive) return;
+
+      const deltaX = event.clientX - pointerStartX;
+      const deltaY = event.clientY - pointerStartY;
+
+      if (Math.abs(deltaX) > 10 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        pointerMoved = true;
+      }
+    });
+
+    const finishPointer = event => {
+      if (!pointerActive) return;
+
+      const deltaX = event.clientX - pointerStartX;
+      const deltaY = event.clientY - pointerStartY;
+
+      pointerActive = false;
+      viewer.classList.remove('is-dragging');
+
+      if (
+        Math.abs(deltaX) > 45 &&
+        Math.abs(deltaX) > Math.abs(deltaY)
+      ) {
+        if (deltaX < 0) {
+          showNext();
+        } else {
+          showPrevious();
+        }
+      }
+    };
+
+    viewer.addEventListener('pointerup', finishPointer);
+    viewer.addEventListener('pointercancel', () => {
+      pointerActive = false;
+      viewer.classList.remove('is-dragging');
+    });
+
+    viewer.addEventListener('lostpointercapture', () => {
+      pointerActive = false;
+      viewer.classList.remove('is-dragging');
+    });
+  }
 
   const form = document.getElementById('contact-form');
 
