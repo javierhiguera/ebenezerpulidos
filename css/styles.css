@@ -1,3 +1,4 @@
+
 :root {
   --red: #E01618;
   --red-dark: #B90F12;
@@ -201,7 +202,7 @@ img {
   --img-top: -4.4vw;
   --poke: 12vw;
   position: relative;
-  isolation: isolate;
+  isolation: auto;
   width: 100%;
   height: var(--hero-h);
   min-height: 520px;
@@ -240,7 +241,7 @@ img {
 
 .hero-worker {
   position: absolute;
-  z-index: 2;
+  z-index: 101;
   left: 0;
   right: 0;
   bottom: 0;
@@ -521,34 +522,52 @@ img {
 }
 
 .clients-marquee {
+  position: relative;
   flex: 1;
   min-width: 0;
+  height: 58px;
   overflow: hidden;
 }
 
-.clients-track {
-  display: flex;
-  width: max-content;
-  animation: clients-scroll 35s linear infinite;
-  will-change: transform;
-}
-
 .clients-list {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: clamp(18px, 3vw, 48px);
-  width: max-content;
-  flex: none;
-  padding-right: clamp(18px, 3vw, 48px);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
 }
 
 .clients-list li {
-  flex: 0 0 160px;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 160px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 58px;
+  animation: clients-item-scroll 25s linear infinite;
+  will-change: transform;
+}
+
+.clients-list li:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.clients-list li:nth-child(2) {
+  animation-delay: -5s;
+}
+
+.clients-list li:nth-child(3) {
+  animation-delay: -10s;
+}
+
+.clients-list li:nth-child(4) {
+  animation-delay: -15s;
+}
+
+.clients-list li:nth-child(5) {
+  animation-delay: -20s;
 }
 
 .clients-list img {
@@ -566,16 +585,16 @@ img {
   object-fit: contain;
 }
 
-.clients-marquee:hover .clients-track {
+.clients-marquee:hover .clients-list li {
   animation-play-state: paused;
 }
 
-@keyframes clients-scroll {
+@keyframes clients-item-scroll {
   from {
-    transform: translateX(0);
+    transform: translate(0, -50%);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate(calc(-100vw - 200px), -50%);
   }
 }
 
@@ -1195,22 +1214,12 @@ img {
 
   .clients-marquee {
     width: 100%;
+    height: 48px;
     overflow: hidden;
   }
 
-  .clients-track {
-    animation-duration: 35s;
-  }
-
-  .clients-list {
-    justify-content: flex-start;
-    gap: 28px;
-    width: max-content;
-    padding-right: 28px;
-  }
-
   .clients-list li {
-    flex: 0 0 110px;
+    width: 110px;
     height: 48px;
   }
 
@@ -1315,7 +1324,20 @@ img {
     animation-iteration-count: 1 !important;
   }
 
-  .clients-track {
+  .clients-list li {
     animation: none;
+    position: static;
+    transform: none;
+  }
+
+  .clients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    height: auto;
+  }
+
+  .clients-marquee {
+    height: auto;
   }
 }
